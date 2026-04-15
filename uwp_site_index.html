@@ -188,6 +188,21 @@
     gap: 64px;
     opacity: 0;
     animation: fadeUp 0.8s ease forwards 0.7s;
+    position: relative;
+  }
+
+  #pipeline-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .work-label, .work-grid {
+    position: relative;
+    z-index: 1;
   }
 
   .work-label {
@@ -385,6 +400,7 @@
 <hr class="rule">
 
 <section id="work" class="work">
+  <canvas id="pipeline-canvas"></canvas>
   <div class="work-label">What we do</div>
   <div class="work-grid">
     <div class="work-card">
@@ -462,6 +478,186 @@
   window.addEventListener('scroll', () => {
     nav.classList.toggle('scrolled', window.scrollY > 20);
   });
+</script>
+
+<script>
+(function () {
+  const canvas = document.getElementById('pipeline-canvas');
+  const ctx = canvas.getContext('2d');
+
+  const PIPE_COLOR   = 'rgba(200,68,10,0.18)';
+  const NODE_COLOR   = 'rgba(200,68,10,0.35)';
+  const PACKET_COLOR = 'rgba(200,68,10,0.80)';
+  const PACKET_W = 10;
+  const PACKET_H = 4;
+
+  // Pipeline layout — defined as fractions of canvas size, built on resize
+  let pipes = [];   // each pipe: { x1, y1, x2, y2, len }
+  let nodes = [];   // { x, y, r, pulse, pulseAge }
+  let packets = []; // { pipeIdx, t, speed }
+
+  function buildLayout(W, H) {
+    pipes = [];
+    nodes = [];
+    packets = [];
+
+    // 7 horizontal pipes spread evenly across the full height
+    const pipeYs = [0.12, 0.24, 0.36, 0.50, 0.62, 0.76, 0.90].map(f => f * H);
+    const xPad = 0.03 * W;
+
+    // Each pipe has a slight stagger on left/right ends for variety
+    const offsets = [0, 0.05, 0, 0.08, 0.03, 0, 0.05];
+    const mainPipeIdxs = pipeYs.map((y, i) => {
+      const x1 = xPad + offsets[i] * W;
+      const x2 = W - xPad - offsets[(i + 3) % offsets.length] * W;
+      pipes.push({ x1, y1: y, x2, y2: y });
+      return pipes.length - 1;
+    });
+
+    // Vertical connectors — 5 columns across the width
+    const vxs = [0.18, 0.32, 0.50, 0.68, 0.84].map(f => f * W);
+    vxs.forEach((cx, ci) => {
+      // Connect 2 adjacent pipes per connector, picked by offset
+      const fromPipe = ci % (pipeYs.length - 1);
+      const toPipe   = fromPipe + 1;
+      const y1 = pipeYs[fromPipe];
+      const y2 = pipeYs[toPipe];
+      // Only draw if cx falls within both pipes' x range
+      const p1 = pipes[mainPipeIdxs[fromPipe]];
+      const p2 = pipes[mainPipeIdxs[toPipe]];
+      if (cx >= Math.min(p1.x1, p1.x2) && cx <= Math.max(p1.x1, p1.x2) &&
+          cx >= Math.min(p2.x1, p2.x2) && cx <= Math.max(p2.x1, p2.x2)) {
+        pipes.push({ x1: cx, y1, x2: cx, y2 });
+        nodes.push({ x: cx, y: y1, r: 2.5, pulse: 0 });
+        nodes.push({ x: cx, y: y2, r: 2.5, pulse: 0 });
+      }
+    });
+
+    // Add a second vertical connector tier between non-adjacent pipes
+    const vxs2 = [0.25, 0.60, 0.78].map(f => f * W);
+    vxs2.forEach((cx, ci) => {
+      const fromPipe = (ci * 2 + 1) % (pipeYs.length - 2);
+      const toPipe   = fromPipe + 2;
+      const y1 = pipeYs[fromPipe];
+      const y2 = pipeYs[toPipe];
+      const p1 = pipes[mainPipeIdxs[fromPipe]];
+      const p2 = pipes[mainPipeIdxs[toPipe]];
+      if (cx >= Math.min(p1.x1, p1.x2) && cx <= Math.max(p1.x1, p1.x2) &&
+          cx >= Math.min(p2.x1, p2.x2) && cx <= Math.max(p2.x1, p2.x2)) {
+        pipes.push({ x1: cx, y1, x2: cx, y2 });
+        nodes.push({ x: cx, y: y1, r: 2.5, pulse: 0 });
+        nodes.push({ x: cx, y: y2, r: 2.5, pulse: 0 });
+      }
+    });
+
+    // Compute lengths
+    pipes = pipes.map(p => ({ ...p, len: Math.hypot(p.x2 - p.x1, p.y2 - p.y1) }));
+
+    // Packets — 2 per horizontal pipe, 1 per vertical
+    mainPipeIdxs.forEach(pi => {
+      for (let i = 0; i < 2; i++) {
+        packets.push({
+          pipeIdx: pi,
+          t: Math.random(),
+          speed: (0.00014 + Math.random() * 0.00010) * (Math.random() < 0.5 ? 1 : -1)
+        });
+      }
+    });
+    for (let i = mainPipeIdxs.length; i < pipes.length; i++) {
+      packets.push({ pipeIdx: i, t: Math.random(), speed: 0.00010 + Math.random() * 0.00007 });
+    }
+  }
+
+  function resize() {
+    const rect = canvas.parentElement.getBoundingClientRect();
+    canvas.width  = rect.width;
+    canvas.height = rect.height;
+    buildLayout(canvas.width, canvas.height);
+  }
+
+  function drawPipe(p) {
+    ctx.beginPath();
+    ctx.moveTo(p.x1, p.y1);
+    ctx.lineTo(p.x2, p.y2);
+    ctx.strokeStyle = PIPE_COLOR;
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  }
+
+  function drawNode(n) {
+    ctx.beginPath();
+    ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+    ctx.fillStyle = NODE_COLOR;
+    ctx.fill();
+
+    if (n.pulse > 0) {
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, n.r + n.pulse * 12, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(200,68,10,${0.25 * n.pulse})`;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+  }
+
+  function drawPacket(pkt) {
+    const p = pipes[pkt.pipeIdx];
+    const t = Math.max(0, Math.min(1, pkt.t));
+    const x = p.x1 + (p.x2 - p.x1) * t;
+    const y = p.y1 + (p.y2 - p.y1) * t;
+    const dx = p.x2 - p.x1;
+    const dy = p.y2 - p.y1;
+    const angle = Math.atan2(dy, dx);
+
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(angle);
+    ctx.fillStyle = PACKET_COLOR;
+    ctx.fillRect(-PACKET_W / 2, -PACKET_H / 2, PACKET_W, PACKET_H);
+    ctx.restore();
+  }
+
+  let last = null;
+  function loop(ts) {
+    if (!last) last = ts;
+    const dt = ts - last;
+    last = ts;
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    pipes.forEach(drawPipe);
+    nodes.forEach(n => {
+      if (n.pulse > 0) {
+        n.pulse = Math.max(0, n.pulse - dt * 0.0012);
+      }
+      drawNode(n);
+    });
+
+    packets.forEach(pkt => {
+      pkt.t += pkt.speed * dt;
+      // Bounce at ends
+      if (pkt.t > 1) { pkt.t = 1; pkt.speed *= -1; triggerNodeAt(pkt.pipeIdx, 1); }
+      if (pkt.t < 0) { pkt.t = 0; pkt.speed *= -1; triggerNodeAt(pkt.pipeIdx, 0); }
+      drawPacket(pkt);
+    });
+
+    requestAnimationFrame(loop);
+  }
+
+  function triggerNodeAt(pipeIdx, end) {
+    const p = pipes[pipeIdx];
+    const tx = end === 1 ? p.x2 : p.x1;
+    const ty = end === 1 ? p.y2 : p.y1;
+    nodes.forEach(n => {
+      if (Math.abs(n.x - tx) < 4 && Math.abs(n.y - ty) < 4) {
+        n.pulse = 1;
+      }
+    });
+  }
+
+  resize();
+  window.addEventListener('resize', resize);
+  requestAnimationFrame(loop);
+})();
 </script>
 </body>
 </html>
