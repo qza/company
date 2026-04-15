@@ -263,7 +263,7 @@
 
   #activity-canvas {
     position: absolute;
-    top: 80px;
+    top: 104px;
     left: 48px;
     width: 280px;
     height: 386px;
@@ -690,7 +690,7 @@
 
   function buildGrid(W, H) {
     cells = [];
-    const PAD  = 20;
+    const PAD  = 32;
     const cols = Math.floor((W - PAD * 2) / STEP);
     const rows = Math.floor((H - PAD * 2) / STEP);
     const offX = PAD + (W - PAD * 2 - cols * STEP) / 2;
