@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zoran Koković — CV</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0d1b2a;
+    --navy-mid: #162333;
+    --navy-light: #1e2f42;
+    --border: #243548;
+    --amber: #e8a020;
+    --amber-dim: #c47d10;
+    --white: #f0ede8;
+    --muted: #8a9bb0;
+    --dim: #4a6070;
+    --serif: 'DM Serif Display', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+  }
+
+  @page { size: A4; margin: 0; }
+
+  body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: var(--sans);
+    font-size: 9.5pt;
+    line-height: 1.55;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    text-rendering: optimizeLegibility;
+  }
+
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 64mm 1fr;
+  }
+
+  /* ── LEFT SIDEBAR ── */
+  .sidebar {
+    background: var(--navy-mid);
+    padding: 10mm 7mm 10mm 8mm;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 7mm;
+  }
+
+  .name-block { padding-bottom: 6mm; border-bottom: 1px solid var(--border); }
+
+  .name-block .given {
+    font-family: var(--serif);
+    font-size: 22pt;
+    line-height: 1;
+    color: var(--white);
+    letter-spacing: -0.5px;
+  }
+  .name-block .family {
+    font-family: var(--serif);
+    font-size: 22pt;
+    line-height: 1;
+    color: var(--amber);
+    letter-spacing: -0.5px;
+    font-style: italic;
+  }
+  .name-block .title-line {
+    margin-top: 3mm;
+    font-size: 7.5pt;
+    font-weight: 300;
+    color: var(--muted);
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+  }
+
+  .sidebar-section { display: flex; flex-direction: column; gap: 2mm; }
+  .sidebar-label {
+    font-size: 6.5pt;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 1.5mm;
+  }
+  .sidebar-item {
+    font-size: 8pt;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .sidebar-item a { color: var(--muted); text-decoration: none; }
+  .sidebar-item strong { color: var(--white); font-weight: 400; }
+
+  .skill-group { margin-bottom: 3mm; }
+  .skill-group-name {
+    font-size: 7.5pt;
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: 1.5mm;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 1.5mm; }
+  .skill-tag {
+    font-size: 6.5pt;
+    padding: 1mm 2.5mm;
+    border: 0.5px solid var(--dim);
+    color: var(--muted);
+    letter-spacing: 0.3px;
+  }
+  .skill-tag.highlight {
+    border-color: var(--amber-dim);
+    color: var(--amber);
+    background: rgba(232,160,32,0.06);
+  }
+
+  .edu-item { margin-bottom: 2.5mm; }
+  .edu-degree { font-size: 8pt; color: var(--white); font-weight: 400; }
+  .edu-school { font-size: 7.5pt; color: var(--muted); }
+  .edu-year { font-size: 7pt; color: var(--dim); }
+
+  /* ── MAIN CONTENT ── */
+  .main {
+    padding: 10mm 9mm 10mm 8mm;
+    display: flex;
+    flex-direction: column;
+    gap: 6mm;
+  }
+
+  .summary-block {
+    padding-bottom: 5mm;
+    border-bottom: 1px solid var(--border);
+  }
+  .summary-block p {
+    font-size: 9.5pt;
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1.65;
+    max-width: 115mm;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+  }
+  .summary-block p em {
+    font-style: italic;
+    color: var(--amber);
+    font-family: var(--serif);
+    font-size: 10pt;
+  }
+
+  .section { display: flex; flex-direction: column; gap: 4mm; }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 3mm;
+    margin-bottom: 1mm;
+  }
+  .section-label {
+    font-size: 6.5pt;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--amber);
+  }
+  .section-rule {
+    flex: 1;
+    height: 0.5px;
+    background: var(--border);
+  }
+
+  .role { position: relative; padding-left: 3.5mm; }
+  .role::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 2mm;
+    width: 1.5px;
+    height: calc(100% - 4mm);
+    background: var(--border);
+  }
+  .role.current::before { background: var(--amber); }
+
+  .role-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.8mm; }
+  .role-title {
+    font-family: var(--serif);
+    font-size: 11pt;
+    color: var(--white);
+    line-height: 1.2;
+  }
+  .role-period {
+    font-size: 7pt;
+    color: var(--dim);
+    white-space: nowrap;
+    margin-left: 3mm;
+    padding-top: 1mm;
+    font-weight: 300;
+  }
+  .role-org {
+    font-size: 8pt;
+    color: var(--amber-dim);
+    font-weight: 400;
+    margin-bottom: 2mm;
+    letter-spacing: 0.2px;
+    overflow-wrap: break-word;
+  }
+
+  .role-highlights { display: flex; flex-direction: column; gap: 1.2mm; }
+  .highlight-item {
+    display: flex;
+    gap: 2mm;
+    font-size: 8.5pt;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.5;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+  }
+  .highlight-item strong {
+    hyphens: none;
+    -webkit-hyphens: none;
+  }
+  .highlight-item::before {
+    content: '→';
+    color: var(--dim);
+    flex-shrink: 0;
+    font-size: 7pt;
+    margin-top: 1px;
+  }
+  .highlight-item strong { color: var(--white); font-weight: 400; }
+
+  .tag-row { display: flex; flex-wrap: wrap; gap: 1.5mm; margin-top: 2mm; }
+  .ftag {
+    font-size: 6.5pt;
+    padding: 0.8mm 2mm;
+    border: 0.5px solid var(--dim);
+    color: var(--dim);
+    letter-spacing: 0.3px;
+  }
+
+  .focus-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5mm;
+  }
+  .focus-card {
+    background: var(--navy-light);
+    border: 0.5px solid var(--border);
+    padding: 3mm 3.5mm;
+  }
+  .focus-card-title {
+    font-size: 8pt;
+    color: var(--white);
+    font-weight: 400;
+    margin-bottom: 1mm;
+  }
+  .focus-card-body {
+    font-size: 7.5pt;
+    color: var(--muted);
+    font-weight: 300;
+    line-height: 1.5;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+  }
+
+  .footer-strip {
+    margin-top: auto;
+    padding-top: 4mm;
+    border-top: 0.5px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-strip span {
+    font-size: 7pt;
+    color: var(--dim);
+    letter-spacing: 0.5px;
+  }
+  .footer-amber { color: var(--amber-dim) !important; }
+
+  @media print {
+    body { background: var(--navy); }
+    .page { width: 210mm; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ═══ SIDEBAR ═══ -->
+  <aside class="sidebar">
+
+    <div class="name-block">
+      <div class="given">Zoran</div>
+      <div class="family">Koković</div>
+      <div class="title-line">Product &amp; Engineering Lead</div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Contact</div>
+      <div class="sidebar-item"><a href="mailto:kokovic.zoran@gmail.com">kokovic.zoran@gmail.com</a></div>
+      <div class="sidebar-item">+381 65 331 4942</div>
+      <div class="sidebar-item">Belgrade, Serbia</div>
+      <div class="sidebar-item"><a href="https://rs.linkedin.com/in/zkoko">linkedin.com/in/zkoko</a></div>
+      <div class="sidebar-item"><a href="https://github.com/qza">github.com/qza</a></div>
+      <div class="sidebar-item"><a href="https://uwp.rs">uwp.rs</a></div>
+      <div class="sidebar-item"><a href="https://radnaakcija.rs">radnaakcija.rs</a></div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">What I actually do</div>
+
+      <div class="skill-group">
+        <div class="skill-group-name">Leadership</div>
+        <div class="skill-tags">
+          <span class="skill-tag highlight">Team building</span>
+          <span class="skill-tag highlight">Hiring</span>
+          <span class="skill-tag highlight">Engineering mgmt</span>
+          <span class="skill-tag highlight">Remote teams</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-name">Product</div>
+        <div class="skill-tags">
+          <span class="skill-tag highlight">Product design</span>
+          <span class="skill-tag highlight">UX strategy</span>
+          <span class="skill-tag highlight">Roadmapping</span>
+          <span class="skill-tag highlight">Stakeholder mgmt</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-name">Delivery</div>
+        <div class="skill-tags">
+          <span class="skill-tag highlight">Project planning</span>
+          <span class="skill-tag highlight">QA processes</span>
+          <span class="skill-tag highlight">Agile / Scrum</span>
+          <span class="skill-tag highlight">Risk management</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-name">Civic / Impact</div>
+        <div class="skill-tags">
+          <span class="skill-tag highlight">Grant delivery</span>
+          <span class="skill-tag highlight">Donor reporting</span>
+          <span class="skill-tag highlight">NGO ops</span>
+          <span class="skill-tag highlight">Community platforms</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-name">Technical context</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Cloud / AWS</span>
+          <span class="skill-tag">Distributed systems</span>
+          <span class="skill-tag">IoT / MQTT</span>
+          <span class="skill-tag">Blockchain</span>
+          <span class="skill-tag">Data platforms</span>
+          <span class="skill-tag">APIs</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Education</div>
+      <div class="edu-item">
+        <div class="edu-degree">B.Sc. Information Systems</div>
+        <div class="edu-school">Faculty of Organizational Sciences, Belgrade</div>
+        <div class="edu-year">2002 – 2007</div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-degree">Machine Learning Foundations</div>
+        <div class="edu-school">Coursera</div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-degree">Functional Programming in Scala</div>
+        <div class="edu-school">Coursera / EPFL</div>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Languages</div>
+      <div class="sidebar-item"><strong>Serbian</strong> — native</div>
+      <div class="sidebar-item"><strong>English</strong> — professional</div>
+    </div>
+
+  </aside>
+
+  <!-- ═══ MAIN ═══ -->
+  <main class="main">
+
+    <div class="summary-block">
+      <p>
+        Technical leader with 15+ years building and shipping digital products — fintech, civic tech, IoT, blockchain. I've spent most of my career being <em>the person who made things happen</em>: designing products, building teams from scratch, managing delivery across time zones, navigating legal and organizational complexity, and keeping stakeholders aligned.
+      </p>
+      <p style="margin-top:2.5mm">
+        Currently focused on <em>civic technology and social impact</em> — applying engineering leadership to platforms that strengthen communities, with active projects in Serbia and the Western Balkans region.
+      </p>
+    </div>
+
+    <!-- EXPERIENCE -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-label">Experience</span>
+        <div class="section-rule"></div>
+      </div>
+
+      <!-- Radna Akcija -->
+      <div class="role current">
+        <div class="role-header">
+          <div class="role-title">Founder &amp; Product Lead</div>
+          <div class="role-period">2025 – present</div>
+        </div>
+        <div class="role-org">radnaakcija.rs — Belgrade, Serbia</div>
+        <div class="role-highlights">
+          <div class="highlight-item">Built and launched a <strong>neighbor-to-neighbor mutual aid platform</strong> — full product cycle from concept to live deployment, zero external budget</div>
+          <div class="highlight-item">Designed the <strong>trust architecture</strong>: dual identity verification, blind mutual ratings, action history — civic tech in service of social cohesion</div>
+          <div class="highlight-item">Developing <strong>grant funding strategy</strong> for expansion across 4 Serbian cities — EU Delegation, Norwegian Embassy, Western Balkans Fund</div>
+          <div class="highlight-item">Registering non-profit entity; managing donor relations, impact reporting, and legal setup</div>
+        </div>
+        <div class="tag-row">
+          <span class="ftag">Civic tech</span>
+          <span class="ftag">Product design</span>
+          <span class="ftag">Grant strategy</span>
+          <span class="ftag">Community building</span>
+          <span class="ftag">NGO operations</span>
+        </div>
+      </div>
+
+      <!-- Goobit -->
+      <div class="role current">
+        <div class="role-header">
+          <div class="role-title">Managing Partner &amp; Engineering Lead</div>
+          <div class="role-period">Oct 2017 – present</div>
+        </div>
+        <div class="role-org">Goobit AB — Stockholm (Belgrade office)</div>
+        <div class="role-highlights">
+          <div class="highlight-item"><strong>Built the Belgrade engineering office from zero</strong> — recruited, onboarded, and managed the full team; handled local business administration and legal setup</div>
+          <div class="highlight-item">Led <strong>product redesign of public-facing trading platform</strong> and customer apps — coordinated design, engineering, and QA across distributed teams</div>
+          <div class="highlight-item">Managed <strong>multi-project delivery</strong>: synchronized priorities between Stockholm and Belgrade, removed blockers, owned timelines</div>
+          <div class="highlight-item">Owned <strong>talent strategy</strong> — hiring, team structure, performance, and growth paths for all Belgrade-based engineers</div>
+        </div>
+        <div class="tag-row">
+          <span class="ftag">Team building</span>
+          <span class="ftag">Distributed mgmt</span>
+          <span class="ftag">Product delivery</span>
+          <span class="ftag">Business ops</span>
+          <span class="ftag">Fintech / Blockchain</span>
+        </div>
+      </div>
+
+      <!-- RockIOT -->
+      <div class="role">
+        <div class="role-header">
+          <div class="role-title">Tech Lead — Civic IoT Platform</div>
+          <div class="role-period">Aug 2021 – Sep 2022</div>
+        </div>
+        <div class="role-org">RockIOT — Belgrade &nbsp;·&nbsp; <span style="color:var(--amber-dim)">Norway &amp; UNICEF funded</span></div>
+        <div class="role-highlights">
+          <div class="highlight-item">Delivered a <strong>multi-component civic tech platform</strong> measuring air quality across Serbian schools — hardware protocol, data ingestion pipeline, web admin portal</div>
+          <div class="highlight-item"><strong>End-to-end technical ownership</strong> in an internationally funded project: aligned with Norwegian development cooperation standards and UNICEF reporting requirements</div>
+          <div class="highlight-item">Navigated a <strong>complex multi-stakeholder environment</strong> — international donors, local schools, government contacts — while maintaining delivery velocity</div>
+        </div>
+        <div class="tag-row">
+          <span class="ftag">IoT / MQTT</span>
+          <span class="ftag">Civic tech</span>
+          <span class="ftag">Donor-funded delivery</span>
+          <span class="ftag">Multi-stakeholder mgmt</span>
+        </div>
+      </div>
+
+      <!-- Interventure -->
+      <div class="role">
+        <div class="role-header">
+          <div class="role-title">Senior Engineer — Cloud Migration Lead</div>
+          <div class="role-period">Mar 2016 – Sep 2017</div>
+        </div>
+        <div class="role-org">Interventure — Belgrade &nbsp;·&nbsp; Client: GOGO (USA)</div>
+        <div class="role-highlights">
+          <div class="highlight-item">Led <strong>systems migration to AWS</strong> and microservices architecture for a US analytical platform — cross-functional coordination with US client stakeholders</div>
+          <div class="highlight-item">Owned <strong>data pipeline design and security compliance</strong> across high-volume processing workloads</div>
+        </div>
+      </div>
+
+      <!-- Earlier -->
+      <div class="role">
+        <div class="role-header">
+          <div class="role-title">Software Engineer → Senior</div>
+          <div class="role-period">2008 – 2016</div>
+        </div>
+        <div class="role-org">Dimoco · Seavus · A Group · FON University — Belgrade</div>
+        <div class="role-highlights">
+          <div class="highlight-item">Progressed from developer to senior across mobile payments, vehicle insurance systems, ERP, and banking integration — building the technical foundation for later leadership roles</div>
+          <div class="highlight-item">FON University: <strong>teaching and research assistant</strong> — two published papers (Springer)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOCUS AREAS -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-label">What I'm building toward</span>
+        <div class="section-rule"></div>
+      </div>
+      <div class="focus-grid">
+        <div class="focus-card">
+          <div class="focus-card-title">Civic Tech Leadership</div>
+          <div class="focus-card-body">Building and leading platforms that address real community needs — radnaakcija.rs as a model for neighbor-led mutual aid, scalable across the Western Balkans</div>
+        </div>
+        <div class="focus-card">
+          <div class="focus-card-title">Head of Product / Engineering</div>
+          <div class="focus-card-body">Leading product and engineering teams in mission-driven organisations — where I can bring both technical depth and management experience to bear</div>
+        </div>
+        <div class="focus-card">
+          <div class="focus-card-title">Fractional CTO</div>
+          <div class="focus-card-body">For NGOs, civic tech initiatives, and early-stage companies that need senior technical leadership without a full-time hire</div>
+        </div>
+        <div class="focus-card">
+          <div class="focus-card-title">Grant-funded Projects</div>
+          <div class="focus-card-body">Experienced with international donor standards (Norway/UNICEF). Available to lead technical delivery on EU, bilateral, or foundation-funded programmes</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-strip">
+      <span>Zoran Koković &nbsp;·&nbsp; Belgrade, Serbia &nbsp;·&nbsp; April 2026</span>
+      <span class="footer-amber">radnaakcija.rs &nbsp;·&nbsp; uwp.rs</span>
+    </div>
+
+  </main>
+</div>
+</body>
+</html>

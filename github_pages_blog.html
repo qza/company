@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log — Zoran Koković</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #0d1b2a; --navy-mid: #162333; --border: #243548;
+    --amber: #e8a020; --amber-dim: #c47d10;
+    --white: #f0ede8; --muted: #8a9bb0; --dim: #4a6070;
+    --serif: 'DM Serif Display', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+  }
+  body { background: var(--navy); color: var(--white); font-family: var(--sans); font-size: 16px; line-height: 1.7; min-height: 100vh; }
+
+  header {
+    max-width: 720px; margin: 0 auto; padding: 48px 24px 40px;
+    display: flex; justify-content: space-between; align-items: baseline;
+    border-bottom: 1px solid var(--border);
+  }
+  .header-name { font-family: var(--serif); font-size: 18px; color: var(--white); text-decoration: none; }
+  .header-name span { color: var(--amber); font-style: italic; }
+  .header-links { display: flex; gap: 24px; }
+  .header-links a { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .header-links a:hover, .header-links a.active { color: var(--amber); }
+
+  .page-title {
+    max-width: 720px; margin: 0 auto; padding: 48px 24px 40px;
+    border-bottom: 1px solid var(--border);
+  }
+  .page-title h1 { font-family: var(--serif); font-size: 40px; color: var(--white); font-weight: 400; }
+  .page-title p { font-size: 14px; color: var(--muted); margin-top: 8px; }
+
+  .post-list { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+
+  .post-item {
+    padding: 36px 0;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+  }
+  .post-item:hover .post-title { color: var(--amber); }
+
+  .post-meta {
+    display: flex; gap: 16px; align-items: center;
+    margin-bottom: 12px;
+  }
+  .post-date { font-size: 12px; font-family: var(--sans); color: var(--dim); letter-spacing: 0.5px; }
+  .post-tag {
+    font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--amber); border: 0.5px solid var(--amber-dim);
+    padding: 2px 8px; background: rgba(232,160,32,0.06);
+  }
+  .post-title { font-family: var(--serif); font-size: 24px; color: var(--white); font-weight: 400; margin-bottom: 10px; transition: color 0.2s; }
+  .post-excerpt { font-size: 14px; color: var(--muted); font-weight: 300; line-height: 1.65; max-width: 600px; }
+  .post-read-more { display: inline-block; margin-top: 14px; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--dim); text-decoration: none; transition: color 0.2s; }
+  .post-item:hover .post-read-more { color: var(--amber); }
+
+  .empty-state { padding: 80px 24px; max-width: 720px; margin: 0 auto; text-align: center; }
+  .empty-state p { color: var(--muted); font-size: 15px; }
+  .empty-state code { font-family: monospace; font-size: 13px; color: var(--amber); background: var(--navy-mid); padding: 2px 8px; }
+
+  footer { max-width: 720px; margin: 0 auto; padding: 40px 24px; border-top: 1px solid var(--border); margin-top: 40px; }
+  footer span { font-size: 12px; color: var(--dim); letter-spacing: 0.5px; }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="header-name">Zoran <span>Koković</span></a>
+  <nav class="header-links">
+    <a href="index.html">CV</a>
+    <a href="blog.html" class="active">Log</a>
+    <a href="https://uwp.rs" target="_blank">UWP ↗</a>
+  </nav>
+</header>
+
+<div class="page-title">
+  <h1>Weekly log</h1>
+  <p>What moved forward. What I'm thinking about. Written for myself, shared in public.</p>
+</div>
+
+<div class="post-list" id="post-list">
+  <!-- Posts injected here by blog agent or manually -->
+  <div class="empty-state">
+    <p>No posts yet. Run <code>python post.py</code> to publish the first one.</p>
+  </div>
+</div>
+
+<footer>
+  <span>qza.github.io · Belgrade · © 2026</span>
+</footer>
+
+</body>
+</html>
