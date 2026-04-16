@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Merch — Buy a shirt, support radnaakcija.rs</title>
+<title>Merch — zeebrojungle</title>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&family=Syne+Mono&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="shared.css">
 <style>
@@ -41,14 +41,43 @@ nav {
 .nav-logo { font-family: var(--mono); font-size: 13px; letter-spacing: 2px; color: var(--white); text-decoration: none; }
 .nav-logo span { color: var(--amber); }
 .nav-links { display: flex; gap: 28px; }
-.nav-links a { font-family: var(--mono); font-size: 11px; letter-spacing: 1px; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+.nav-links a { font-family: var(--mono); font-size: 11px; letter-spacing: 1.5px; color: var(--muted); text-decoration: none; transition: color 0.2s; }
 .nav-links a:hover { color: var(--white); }
+.nav-theme-btn {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 1px;
+  color: var(--muted); background: transparent; border: none; cursor: pointer;
+  padding: 0; transition: color 0.2s;
+}
+.nav-theme-btn:hover { color: var(--white); }
+
+/* ── light theme overrides ── */
+body.light {
+  --bg:     var(--light-bg);
+  --bg2:    #ede9e3;
+  --bg3:    #e4dfd8;
+  --border: var(--light-border);
+  --border2: var(--light-border);
+  --white:  var(--light-ink);
+  --muted:  var(--light-mid);
+  --dim:    var(--light-dim);
+  --amber2: var(--red);
+}
+body.light .hero-title em { color: var(--red); }
+body.light .hero-eyebrow  { color: var(--red); }
+body.light .donate-num    { color: var(--red); }
+body.light .tshirt-price  { color: var(--red); }
+body.light .tshirt-donate { color: var(--red); }
+body.light .nav-logo span { color: var(--red); }
+body.light .buy-btn.featured { border-color: var(--red); color: var(--red); }
+body.light .buy-btn:hover { background: var(--red); color: #fff; border-color: var(--red); }
+body.light .tshirt-card:hover { border-color: var(--red); }
+body.light .section-label { color: var(--red); }
 
 .hero { padding: 72px 0 48px; text-align: center; }
 .hero-eyebrow { font-family: var(--mono); font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--amber); margin-bottom: 20px; }
-.hero-title { font-size: clamp(36px, 6vw, 64px); font-weight: 800; line-height: 1; letter-spacing: -2px; margin-bottom: 20px; }
+.hero-title { font-size: clamp(36px, 5vw, 56px); font-weight: 800; line-height: 1.15; letter-spacing: -1.5px; margin-bottom: 20px; }
 .hero-title em { font-style: normal; color: var(--amber); }
-.hero-sub { font-size: 16px; color: var(--muted); font-weight: 400; max-width: 520px; margin: 0 auto 36px; line-height: 1.7; }
+.hero-sub { font-size: 17px; color: var(--muted); font-weight: 400; max-width: 520px; margin: 0 auto 36px; line-height: 1.7; }
 
 .donate-strip {
   margin-bottom: 60px;
@@ -85,9 +114,9 @@ nav {
 .tshirt-canvas svg { width: 100%; height: 100%; }
 .tshirt-info { padding: 16px 20px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
 .tshirt-name { font-size: 13px; font-weight: 700; color: var(--white); }
-.tshirt-meta { font-family: var(--mono); font-size: 10px; color: var(--dim); letter-spacing: 0.5px; }
+.tshirt-meta { font-family: var(--mono); font-size: 10px; color: var(--muted); letter-spacing: 0.5px; }
 .tshirt-price { font-family: var(--mono); font-size: 18px; font-weight: 700; color: var(--amber); margin-top: auto; padding-top: 10px; }
-.tshirt-donate { font-family: var(--mono); font-size: 9px; color: var(--amber2); }
+.tshirt-donate { font-family: var(--mono); font-size: 9px; color: var(--amber); }
 .buy-btn {
   margin-top: 12px; width: 100%;
   padding: 10px; background: transparent;
@@ -125,7 +154,8 @@ nav {
     <a href="https://uwp.rs" class="nav-logo">UWP<span>.</span>RS</a>
     <div class="nav-links">
       <a href="https://uwp.rs/blog">blog</a>
-      <a href="https://radnaakcija.rs" target="_blank">radnaakcija ↗</a>
+      <a href="https://uwp.rs/blog">log</a>
+      <button class="nav-theme-btn" id="theme-btn" onclick="document.body.classList.toggle('light'); this.textContent = document.body.classList.contains('light') ? '◐ dark' : '◑ light'">◑ light</button>
     </div>
   </div>
 </nav>
@@ -133,31 +163,31 @@ nav {
 <div class="page-wrap">
 
 <div class="hero">
-  <div class="hero-eyebrow">// merch · donate · repeat</div>
-  <h1 class="hero-title">Buy a shirt.<br><em>We donate.</em></h1>
-  <p class="hero-sub">100% of the margin from every shirt goes to radnaakcija.rs — a platform helping neighbors help each other in Serbia. No investors. No ads. Just people and t-shirts.</p>
+  <div class="hero-eyebrow">// merch · zeebrojungle</div>
+  <h1 class="hero-title">Buy a shirt.<br><em>Fund something real.</em></h1>
+  <p class="hero-sub">Half the price goes to people and organizations actually doing something. No investors. No ads. Just code, humor, and t-shirts.</p>
 </div>
 
 <div class="donate-strip">
   <div class="donate-card">
-    <div class="donate-num">€14</div>
-    <div class="donate-label">donated per shirt sold</div>
+    <div class="donate-num">€13</div>
+    <div class="donate-label">goes somewhere useful</div>
   </div>
   <div class="donate-card">
-    <div class="donate-num">0%</div>
-    <div class="donate-label">profit kept by us</div>
+    <div class="donate-num">€1</div>
+    <div class="donate-label">kept, for coffee</div>
   </div>
   <div class="donate-card">
-    <div class="donate-num">4</div>
-    <div class="donate-label">cities we're expanding to</div>
+    <div class="donate-num">9</div>
+    <div class="donate-label">shirts, all different problems</div>
   </div>
   <div class="donate-card">
-    <div class="donate-num">∞</div>
-    <div class="donate-label">neighbors who can help</div>
+    <div class="donate-num">real</div>
+    <div class="donate-label">people, not algorithms</div>
   </div>
 </div>
 
-<div class="section-label">Pick your design · 6 shirts</div>
+<div class="section-label">Pick your design · 9 shirts</div>
 
 <div class="grid">
 
@@ -181,7 +211,7 @@ nav {
       <div class="tshirt-name">Ping me Dong</div>
       <div class="tshirt-meta">dark tee · chest print</div>
       <div class="tshirt-price">€28 <span style="font-size:11px;color:var(--dim)">+ shipping</span></div>
-      <div class="tshirt-donate">→ €14 donated to radnaakcija.rs</div>
+      <div class="tshirt-donate">→ €13 goes to people doing real work</div>
       <button class="buy-btn featured" onclick="alert('Coming soon — Printful store launching shortly!')">Buy this shirt ↗</button>
     </div>
   </div>
@@ -199,7 +229,7 @@ nav {
       <div class="tshirt-name">Where is your desk?</div>
       <div class="tshirt-meta">light tee · chest print · origin story</div>
       <div class="tshirt-price">€28 <span style="font-size:11px;color:var(--dim)">+ shipping</span></div>
-      <div class="tshirt-donate">→ €14 donated to radnaakcija.rs</div>
+      <div class="tshirt-donate">→ €13 goes to people doing real work</div>
       <button class="buy-btn featured" onclick="alert('Coming soon — Printful store launching shortly!')">Buy this shirt ↗</button>
     </div>
   </div>
@@ -221,7 +251,7 @@ nav {
       <div class="tshirt-name">Bring me |</div>
       <div class="tshirt-meta">dark tee · chest print</div>
       <div class="tshirt-price">€28 <span style="font-size:11px;color:var(--dim)">+ shipping</span></div>
-      <div class="tshirt-donate">→ €14 donated to radnaakcija.rs</div>
+      <div class="tshirt-donate">→ €13 goes to people doing real work</div>
       <button class="buy-btn featured" onclick="alert('Coming soon — Printful store launching shortly!')">Buy this shirt ↗</button>
     </div>
   </div>
@@ -250,7 +280,7 @@ nav {
       <div class="tshirt-name">tree -so "me"</div>
       <div class="tshirt-meta">dark tee · left chest near heart</div>
       <div class="tshirt-price">€28 <span style="font-size:11px;color:var(--dim)">+ shipping</span></div>
-      <div class="tshirt-donate">→ €14 donated to radnaakcija.rs</div>
+      <div class="tshirt-donate">→ €13 goes to people doing real work</div>
       <button class="buy-btn featured" onclick="alert('Coming soon — Printful store launching shortly!')">Buy this shirt ↗</button>
     </div>
   </div>
@@ -268,7 +298,7 @@ nav {
       <div class="tshirt-name">Mr &#10003;</div>
       <div class="tshirt-meta">dark tee · chest print</div>
       <div class="tshirt-price">&#8364;28 <span style="font-size:11px;color:var(--dim)">+ shipping</span></div>
-      <div class="tshirt-donate">&#8594; &#8364;14 donated to radnaakcija.rs</div>
+      <div class="tshirt-donate">&#8594; &#8364;13 goes to people doing real work</div>
       <button class="buy-btn featured" onclick="alert('Coming soon!')">Buy this shirt &#8599;</button>
     </div>
   </div>
@@ -297,7 +327,7 @@ nav {
       <div class="tshirt-name">u/sheet/head</div>
       <div class="tshirt-meta">light tee · left chest near heart</div>
       <div class="tshirt-price">&#8364;28 <span style="font-size:11px;color:var(--dim)">+ shipping</span></div>
-      <div class="tshirt-donate">&#8594; &#8364;14 donated to radnaakcija.rs</div>
+      <div class="tshirt-donate">&#8594; &#8364;13 goes to people doing real work</div>
       <button class="buy-btn" onclick="alert('Coming soon!')">Buy this shirt &#8599;</button>
     </div>
   </div>
@@ -337,7 +367,7 @@ nav {
       <div class="tshirt-name">Fingermando</div>
       <div class="tshirt-meta">dark tee · chest print</div>
       <div class="tshirt-price">€28 <span style="font-size:11px;color:var(--dim)">+ shipping</span></div>
-      <div class="tshirt-donate">→ €14 donated to radnaakcija.rs</div>
+      <div class="tshirt-donate">→ €13 goes to people doing real work</div>
       <button class="buy-btn featured" onclick="alert('Coming soon — Printful store launching shortly!')">Buy this shirt ↗</button>
     </div>
   </div>
@@ -410,7 +440,7 @@ nav {
       <div class="tshirt-name">Young Potatos</div>
       <div class="tshirt-meta">light tee · chest print</div>
       <div class="tshirt-price">€28 <span style="font-size:11px;color:var(--dim)">+ shipping</span></div>
-      <div class="tshirt-donate">→ €14 donated to radnaakcija.rs</div>
+      <div class="tshirt-donate">→ €13 goes to people doing real work</div>
       <button class="buy-btn" onclick="alert('Coming soon — Printful store launching shortly!')">Buy this shirt ↗</button>
     </div>
   </div>
@@ -468,7 +498,7 @@ nav {
       <div class="tshirt-name">Potato Daddy</div>
       <div class="tshirt-meta">dark tee · chest print</div>
       <div class="tshirt-price">€28 <span style="font-size:11px;color:var(--dim)">+ shipping</span></div>
-      <div class="tshirt-donate">→ €14 donated to radnaakcija.rs</div>
+      <div class="tshirt-donate">→ €13 goes to people doing real work</div>
       <button class="buy-btn featured" onclick="alert('Coming soon — Printful store launching shortly!')">Buy this shirt ↗</button>
     </div>
   </div>
@@ -480,23 +510,23 @@ nav {
   <div class="how-card">
     <div class="how-n">01 · you</div>
     <div class="how-title">Pick a shirt</div>
-    <div class="how-body">Choose your design, click buy. We use Printful — print on demand, ships directly to you. No stock, no waste.</div>
+    <div class="how-body">Choose your design, click buy. Print on demand via Printify — ships directly to you. No stock, no waste.</div>
   </div>
   <div class="how-card">
     <div class="how-n">02 · math</div>
-    <div class="how-title">€28 − €14 = €14</div>
-    <div class="how-body">Shirt costs ~€14 to print and ship. You pay €28. The full €14 margin goes to radnaakcija.rs. Nothing kept.</div>
+    <div class="how-title">€28 − €14 − €1 = €13</div>
+    <div class="how-body">Shirt costs ~€14 to print and ship. You pay €28. We keep €1 for coffee. €13 goes out.</div>
   </div>
   <div class="how-card">
-    <div class="how-n">03 · impact</div>
-    <div class="how-title">Neighbors help neighbors</div>
-    <div class="how-body">Your €14 funds platform hosting, local coordinators in Novi Sad, Niš and Kragujevac, and the community that's building there.</div>
+    <div class="how-n">03 · where</div>
+    <div class="how-title">Real problems, real people</div>
+    <div class="how-body">We donate to individuals and organizations we see actually doing something — on social networks and on the ground.</div>
   </div>
 </div>
 
 <footer class="footer">
   <span>uwp.rs · United We Program d.o.o. · Belgrade</span>
-  <span><a href="https://radnaakcija.rs" style="color:var(--amber);text-decoration:none">radnaakcija.rs ↗</a></span>
+  <span>zeebrojungle</span>
 </footer>
 
 </div><!-- /.page-wrap -->

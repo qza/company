@@ -2,7 +2,7 @@
 
 ## What this is
 Personal blog + merch store for zeebrojungle / uwp.rs.
-Funny dev shirts, 100% margin donated to radnaakcija.rs.
+Funny dev shirts, €14 per shirt donated to real people and organizations doing actual work.
 Ko-fi handles payment. Printify handles printing + shipping.
 GitHub Pages serves the static site. Cloudflare Worker handles order fulfillment.
 
@@ -31,7 +31,7 @@ Ko-fi webhook → Cloudflare Worker (fulfillment/) → Printify API → ships to
 - Young Potatos        — light tee (3 baby spuds with sprouts)
 - Potato Daddy         — dark tee (big red potato, ninja headband)
 
-All shirts: €28 + shipping. €14 donated per shirt.
+All shirts: €28 + shipping. €14 donated per shirt to whoever is actually doing something.
 
 ## File map
 | file | purpose |
