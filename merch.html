@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merch — Buy a shirt, support radnaakcija.rs</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&family=Syne+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  /* local aliases — map to shared tokens */
+  --bg:     var(--dark-bg);
+  --bg2:    #111e2d;
+  --bg3:    var(--dark-bg-mid);
+  --border: var(--dark-border2);
+  --border2: var(--dark-border);
+  --white:  var(--dark-ink);
+  --muted:  var(--dark-muted);
+  --dim:    var(--dark-dim);
+  /* --amber already defined in shared.css */
+  --amber2: var(--amber-dim);
+  --red:    var(--red);
+  --sans:   var(--font-syne);
+  --mono:   var(--font-mono);
+}
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--white); font-family: var(--sans); font-size: 16px; line-height: 1.6; }
+
+nav {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 20px 48px; background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo { font-family: var(--mono); font-size: 13px; letter-spacing: 2px; color: var(--white); text-decoration: none; }
+.nav-logo span { color: var(--amber); }
+.nav-links { display: flex; gap: 28px; }
+.nav-links a { font-family: var(--mono); font-size: 11px; letter-spacing: 1px; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+.nav-links a:hover { color: var(--white); }
+
+.hero { max-width: 900px; margin: 0 auto; padding: 72px 48px 48px; text-align: center; }
+.hero-eyebrow { font-family: var(--mono); font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--amber); margin-bottom: 20px; }
+.hero-title { font-size: clamp(36px, 6vw, 64px); font-weight: 800; line-height: 1; letter-spacing: -2px; margin-bottom: 20px; }
+.hero-title em { font-style: normal; color: var(--amber); }
+.hero-sub { font-size: 16px; color: var(--muted); font-weight: 400; max-width: 520px; margin: 0 auto 36px; line-height: 1.7; }
+
+.donate-strip {
+  max-width: 900px; margin: 0 auto 60px; padding: 0 48px;
+  display: flex; gap: 1px; background: var(--border);
+  border: 1px solid var(--border);
+}
+.donate-card { flex: 1; background: var(--bg2); padding: 24px 28px; }
+.donate-num { font-family: var(--mono); font-size: 28px; font-weight: 700; color: var(--amber); }
+.donate-label { font-size: 12px; color: var(--muted); margin-top: 4px; font-family: var(--mono); letter-spacing: 0.5px; }
+
+.section-label {
+  max-width: 900px; margin: 0 auto; padding: 0 48px 20px;
+  font-family: var(--mono); font-size: 10px; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--dim);
+  display: flex; align-items: center; gap: 16px;
+}
+.section-label::after { content: ''; flex: 1; height: 0.5px; background: var(--border); }
+
+.grid {
+  max-width: 900px; margin: 0 auto; padding: 0 48px 60px;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+  background: var(--border); border: 1px solid var(--border);
+}
+
+.tshirt-card { background: var(--bg2); display: flex; flex-direction: column; }
+.tshirt-canvas { aspect-ratio: 3/4; display: flex; align-items: center; justify-content: center; padding: 24px; border-bottom: 1px solid var(--border); }
+.tshirt-canvas svg { width: 100%; height: 100%; }
+.tshirt-info { padding: 16px 20px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.tshirt-name { font-size: 13px; font-weight: 700; color: var(--white); }
+.tshirt-meta { font-family: var(--mono); font-size: 10px; color: var(--dim); letter-spacing: 0.5px; }
+.tshirt-price { font-family: var(--mono); font-size: 18px; font-weight: 700; color: var(--amber); margin-top: auto; padding-top: 10px; }
+.tshirt-donate { font-family: var(--mono); font-size: 9px; color: var(--amber2); }
+.buy-btn {
+  margin-top: 12px; width: 100%;
+  padding: 10px; background: transparent;
+  border: 1px solid var(--border2); color: var(--muted);
+  font-family: var(--mono); font-size: 10px; letter-spacing: 1.5px;
+  text-transform: uppercase; cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.buy-btn:hover { background: var(--amber); color: var(--bg); border-color: var(--amber); }
+.buy-btn.featured { border-color: var(--amber2); color: var(--amber); }
+
+.how { max-width: 900px; margin: 0 auto; padding: 0 48px 80px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); }
+.how-card { background: var(--bg3); padding: 28px 24px; }
+.how-n { font-family: var(--mono); font-size: 10px; color: var(--amber2); letter-spacing: 1px; margin-bottom: 10px; }
+.how-title { font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+.how-body { font-size: 12px; color: var(--muted); line-height: 1.6; font-weight: 400; }
+
+.footer { border-top: 1px solid var(--border); padding: 28px 48px; display: flex; justify-content: space-between; align-items: center; }
+.footer span { font-family: var(--mono); font-size: 10px; color: var(--dim); letter-spacing: 0.5px; }
+
+@media (max-width: 700px) {
+  nav { padding: 16px 20px; }
+  .nav-links { display: none; }
+  .hero, .section-label, .footer { padding-left: 20px; padding-right: 20px; }
+  .donate-strip { flex-direction: column; margin-left: 20px; margin-right: 20px; }
+  .grid { grid-template-columns: 1fr 1fr; margin: 0 20px 40px; }
+  .how { grid-template-columns: 1fr; margin: 0 20px 60px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="https://uwp.rs" class="nav-logo">UWP<span>.</span>RS</a>
+  <div class="nav-links">
+    <a href="https://radnaakcija.rs" target="_blank">radnaakcija ↗</a>
+    <a href="https://qza.github.io" target="_blank">zoran ↗</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-eyebrow">// merch · donate · repeat</div>
+  <h1 class="hero-title">Buy a shirt.<br><em>We donate.</em></h1>
+  <p class="hero-sub">100% of the margin from every shirt goes to radnaakcija.rs — a platform helping neighbors help each other in Serbia. No investors. No ads. Just people and t-shirts.</p>
+</div>
+
+<div class="donate-strip">
+  <div class="donate-card">
+    <div class="donate-num">€14</div>
+    <div class="donate-label">donated per shirt sold</div>
+  </div>
+  <div class="donate-card">
+    <div class="donate-num">0%</div>
+    <div class="donate-label">profit kept by us</div>
+  </div>
+  <div class="donate-card">
+    <div class="donate-num">4</div>
+    <div class="donate-label">cities we're expanding to</div>
+  </div>
+  <div class="donate-card">
+    <div class="donate-num">∞</div>
+    <div class="donate-label">neighbors who can help</div>
+  </div>
+</div>
+
+<div class="section-label">Pick your design · 9 shirts</div>
+
+<div class="grid">
+
+  <!-- 1. Ping me Dong -->
+  <div class="tshirt-card">
+    <div class="tshirt-canvas" style="background:#0d1b2a">
+      <svg viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="100" cy="118" r="76" fill="none" stroke="#162535" stroke-width="1.5"/>
+        <circle cx="100" cy="118" r="54" fill="none" stroke="#162535" stroke-width="1"/>
+        <circle cx="100" cy="118" r="32" fill="none" stroke="#1a2f45" stroke-width="1"/>
+        <circle cx="100" cy="118" r="14" fill="none" stroke="#1e3550" stroke-width="1"/>
+        <line x1="100" y1="36" x2="100" y2="200" stroke="#111e2d" stroke-width="0.5"/>
+        <line x1="18" y1="118" x2="182" y2="118" stroke="#111e2d" stroke-width="0.5"/>
+        <circle cx="100" cy="118" r="5" fill="#e8a020"/>
+        <circle cx="100" cy="118" r="2.5" fill="#f5c840"/>
+        <text x="100" y="89" text-anchor="middle" font-family="'Courier New',monospace" font-size="28" font-weight="700" fill="#f0ede8" letter-spacing="2">PING</text>
+        <text x="100" y="156" text-anchor="middle" font-family="'Courier New',monospace" font-size="28" font-weight="700" fill="#e8a020" letter-spacing="2">DONG</text>
+        <text x="100" y="103" text-anchor="middle" font-family="'Courier New',monospace" font-size="7" fill="#2e4a64" letter-spacing="1">64 bytes · ttl=64</text>
+        <text x="100" y="136" text-anchor="middle" font-family="'Courier New',monospace" font-size="7" fill="#7a5010" letter-spacing="1">time=0.1ms</text>
+        <text x="100" y="228" text-anchor="middle" font-family="'Courier New',monospace" font-size="7" fill="#1e3550" letter-spacing="2">UWP.RS</text>
+      </svg>
+    </div>
+    <div class="tshirt-info">
+      <div class="tshirt-name">Ping me Dong</div>
+      <div class="tshirt-meta">dark tee · chest print</div>
+      <div class="tshirt-price">€28 <span style="font-size:11px;color:var(--dim)">+ shipping</span></div>
+      <div class="tshirt-donate">→ €14 donated to radnaakcija.rs</div>
+      <button class="buy-btn featured" onclick="alert('Coming soon — Printful store launching shortly!')">Buy this shirt ↗</button>
+    </div>
+  </div>
+
+  <!-- 2. Where is your desk -->
+  <div class="tshirt-card">
+    <div class="tshirt-canvas" style="background:#f5f2ed">
+      <svg viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg">
+        <text x="14" y="46" font-family="'Courier New',monospace" font-size="8" fill="#c0bbb4" letter-spacing="1">// question.log</text>
+        <text x="14" y="84" font-family="'Courier New',monospace" font-size="25" font-weight="700" fill="#0e0e0e" letter-spacing="-1">WHERE</text>
+        <text x="14" y="114" font-family="'Courier New',monospace" font-size="25" font-weight="700" fill="#0e0e0e" letter-spacing="-1">IS YOUR</text>
+        <text x="14" y="150" font-family="'Courier New',monospace" font-size="30" font-weight="700" fill="#c8440a" letter-spacing="-1">DESK?</text>
+        <line x1="14" y1="164" x2="186" y2="164" stroke="#d9d4cc" stroke-width="1"/>
+        <text x="14" y="180" font-family="'Courier New',monospace" font-size="7" fill="#b0aca5" letter-spacing="0.5">radnaakcija.rs</text>
+        <text x="186" y="180" text-anchor="end" font-family="'Courier New',monospace" font-size="7" fill="#b0aca5">2026</text>
+        <text x="100" y="232" text-anchor="middle" font-family="'Courier New',monospace" font-size="7" fill="#d0ccc5" letter-spacing="2">BELGRADE</text>
+      </svg>
+    </div>
+    <div class="tshirt-info">
+      <div class="tshirt-name">Where is your desk?</div>
+      <div class="tshirt-meta">light tee · chest print · origin story</div>
+      <div class="tshirt-price">€28 <span style="font-size:11px;color:var(--dim)">+ shipping</span></div>
+      <div class="tshirt-donate">→ €14 donated to radnaakcija.rs</div>
+      <button class="buy-btn featured" onclick="alert('Coming soon — Printful store launching shortly!')">Buy this shirt ↗</button>
+    </div>
+  </div>
+
+  <!-- 3. Bring me | -->
+  <div class="tshirt-card">
+    <div class="tshirt-canvas" style="background:#111111">
+      <svg viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg">
+        <text x="14" y="96" font-family="Georgia,serif" font-size="54" font-weight="700" fill="#f0ede8" letter-spacing="-3">BRING</text>
+        <text x="14" y="158" font-family="Georgia,serif" font-size="54" font-weight="700" fill="#f0ede8" letter-spacing="-3">ME</text>
+        <rect x="122" y="116" width="9" height="50" fill="#c8440a"/>
+        <line x1="14" y1="170" x2="186" y2="170" stroke="#2a2a2a" stroke-width="1.5"/>
+        <text x="14" y="188" font-family="'Courier New',monospace" font-size="8" fill="#3a3a3a" letter-spacing="0.5">cursor blinking since 2008</text>
+        <text x="100" y="230" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#2a2a2a" letter-spacing="2">UNITED WE PROGRAM</text>
+        <text x="180" y="230" font-family="'Courier New',monospace" font-size="10" fill="#c8440a">_</text>
+      </svg>
+    </div>
+    <div class="tshirt-info">
+      <div class="tshirt-name">Bring me |</div>
+      <div class="tshirt-meta">dark tee · chest print</div>
+      <div class="tshirt-price">€28 <span style="font-size:11px;color:var(--dim)">+ shipping</span></div>
+      <div class="tshirt-donate">→ €14 donated to radnaakcija.rs</div>
+      <button class="buy-btn featured" onclick="alert('Coming soon — Printful store launching shortly!')">Buy this shirt ↗</button>
+    </div>
+  </div>
+
+  <!-- 4. tree -so "me" -->
+  <div class="tshirt-card">
+    <div class="tshirt-canvas" style="background:#0d1b2a">
+      <svg viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg">
+        <path d="M100 230 L100 90" stroke="#2a4a2a" stroke-width="9" stroke-linecap="round"/>
+        <path d="M99 155 Q76 134 56 112 Q42 94 48 78 Q54 62 68 68 Q80 72 96 94" fill="#1a3a1a"/>
+        <path d="M100 140 Q122 118 138 100 Q150 84 146 70 Q142 56 130 60 Q118 64 104 86 Q100 96 100 114" fill="#1a3a1a"/>
+        <path d="M98 118 Q82 96 74 76 Q68 58 74 50 Q82 42 92 50 Q100 58 98 80" fill="#224822"/>
+        <path d="M100 118 Q116 94 122 74 Q128 56 122 48 Q114 40 106 50 Q100 60 100 82" fill="#224822"/>
+        <ellipse cx="78" cy="128" rx="18" ry="11" fill="#2a5a2a" opacity="0.7"/>
+        <ellipse cx="122" cy="118" rx="16" ry="10" fill="#2a5a2a" opacity="0.6"/>
+        <path d="M82 230 Q78 218 74 208 Q70 196 70 186" fill="none" stroke="#1e3550" stroke-width="1.2" stroke-linecap="round"/>
+        <path d="M118 230 Q122 218 126 208 Q130 196 130 186" fill="none" stroke="#1e3550" stroke-width="1.2" stroke-linecap="round"/>
+        <ellipse cx="70" cy="218" rx="7" ry="4" fill="#c8a882"/>
+        <circle cx="70" cy="212" r="6" fill="#c8a882"/>
+        <ellipse cx="130" cy="218" rx="7" ry="4" fill="#d4b896"/>
+        <circle cx="130" cy="212" r="6" fill="#d4b896"/>
+        <text x="100" y="252" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-style="italic" fill="#4a6070" letter-spacing="0.5">tree -so "me"</text>
+      </svg>
+    </div>
+    <div class="tshirt-info">
+      <div class="tshirt-name">tree -so "me"</div>
+      <div class="tshirt-meta">dark tee · left chest near heart</div>
+      <div class="tshirt-price">€28 <span style="font-size:11px;color:var(--dim)">+ shipping</span></div>
+      <div class="tshirt-donate">→ €14 donated to radnaakcija.rs</div>
+      <button class="buy-btn featured" onclick="alert('Coming soon — Printful store launching shortly!')">Buy this shirt ↗</button>
+    </div>
+  </div>
+
+  <!-- 5. Mr ✓ -->
+  <div class="tshirt-card">
+    <div class="tshirt-canvas" style="background:#0d1b2a">
+      <svg viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="100" cy="104" r="36" fill="#1a2f45"/>
+        <circle cx="88" cy="98" r="4" fill="#8a9bb0"/>
+        <circle cx="112" cy="98" r="4" fill="#8a9bb0"/>
+        <path d="M88 116 Q100 126 112 116" fill="none" stroke="#8a9bb0" stroke-width="2.5" stroke-linecap="round"/>
+        <text x="148" y="82" font-family="Arial,sans-serif" font-size="44" font-weight="700" fill="#1877f2">&#10003;</text>
+        <text x="100" y="170" text-anchor="middle" font-family="Georgia,serif" font-size="22" font-weight="700" fill="#f0ede8" letter-spacing="2">Mr</text>
+        <text x="132" y="170" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#1877f2">&#10003;</text>
+        <text x="100" y="196" text-anchor="middle" font-family="'Courier New',monospace" font-size="8" fill="#2e4a64" letter-spacing="1">verified. obviously.</text>
+        <text x="100" y="234" text-anchor="middle" font-family="'Courier New',monospace" font-size="8" fill="#1e3550" letter-spacing="1">uwp.rs</text>
+      </svg>
+    </div>
+    <div class="tshirt-info">
+      <div class="tshirt-name">Mr &#10003;</div>
+      <div class="tshirt-meta">dark tee · left chest near heart</div>
+      <div class="tshirt-price">&#8364;28 <span style="font-size:11px;color:var(--dim)">+ shipping</span></div>
+      <div class="tshirt-donate">&#8594; &#8364;14 donated to radnaakcija.rs</div>
+      <button class="buy-btn" onclick="alert('Coming soon!')">Buy this shirt &#8599;</button>
+    </div>
+  </div>
+
+  <!-- 6. diff me you -->
+  <div class="tshirt-card">
+    <div class="tshirt-canvas" style="background:#f5f2ed">
+      <svg viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg">
+        <text x="14" y="62" font-family="'Courier New',monospace" font-size="9" fill="#b0aca5" letter-spacing="0.5">$ diff me you</text>
+        <line x1="14" y1="72" x2="186" y2="72" stroke="#d9d4cc" stroke-width="0.5"/>
+        <text x="14" y="96" font-family="'Courier New',monospace" font-size="13" fill="#c8440a">- thinks too much</text>
+        <text x="14" y="118" font-family="'Courier New',monospace" font-size="13" fill="#c8440a">- drinks too much</text>
+        <text x="14" y="144" font-family="'Courier New',monospace" font-size="13" fill="#2a7a2a">+ laughs enough</text>
+        <text x="14" y="166" font-family="'Courier New',monospace" font-size="13" fill="#2a7a2a">+ here, somehow</text>
+        <line x1="14" y1="180" x2="186" y2="180" stroke="#d9d4cc" stroke-width="0.5"/>
+        <text x="100" y="234" text-anchor="middle" font-family="'Courier New',monospace" font-size="8" fill="#d9d4cc" letter-spacing="1">uwp.rs</text>
+      </svg>
+    </div>
+    <div class="tshirt-info">
+      <div class="tshirt-name">diff me you</div>
+      <div class="tshirt-meta">light tee · chest print</div>
+      <div class="tshirt-price">€28 <span style="font-size:11px;color:var(--dim)">+ shipping</span></div>
+      <div class="tshirt-donate">→ €14 donated to radnaakcija.rs</div>
+      <button class="buy-btn" onclick="alert('Coming soon — Printful store launching shortly!')">Buy this shirt ↗</button>
+    </div>
+  </div>
+
+  <!-- 7. u/sheet/head -->
+  <div class="tshirt-card">
+    <div class="tshirt-canvas" style="background:#f5f2ed">
+      <svg viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="100" cy="118" r="38" fill="#e8d5c0"/>
+        <circle cx="88" cy="114" r="4.5" fill="#3a2a1a"/>
+        <circle cx="112" cy="114" r="4.5" fill="#3a2a1a"/>
+        <path d="M88 130 Q100 140 112 130" fill="none" stroke="#3a2a1a" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M62 104 Q60 80 72 68 Q84 56 100 56 Q116 56 128 68 Q140 80 138 104" fill="#f0ede8" stroke="#d0c8bc" stroke-width="1.5"/>
+        <path d="M62 104 Q64 94 72 90 Q84 84 100 84 Q116 84 128 90 Q136 94 138 104" fill="#e8e0d8"/>
+        <path d="M62 100 Q58 96 60 90 Q62 84 70 86 Q64 92 66 100Z" fill="#f0ede8"/>
+        <path d="M138 100 Q142 96 140 90 Q138 84 130 86 Q136 92 134 100Z" fill="#f0ede8"/>
+        <ellipse cx="100" cy="74" rx="22" ry="8" fill="#e8e0d8"/>
+        <path d="M120 62 Q128 58 132 62 Q128 56 120 58Z" fill="#f0ede8"/>
+        <text x="100" y="186" text-anchor="middle" font-family="'Courier New',monospace" font-size="16" font-weight="700" fill="#0e0e0e" letter-spacing="1">u/sheet/head</text>
+        <text x="100" y="206" text-anchor="middle" font-family="'Courier New',monospace" font-size="8" fill="#b0aca5" letter-spacing="0.5">post-shower wisdom</text>
+        <text x="100" y="234" text-anchor="middle" font-family="'Courier New',monospace" font-size="8" fill="#d0ccc5" letter-spacing="1">uwp.rs</text>
+      </svg>
+    </div>
+    <div class="tshirt-info">
+      <div class="tshirt-name">u/sheet/head</div>
+      <div class="tshirt-meta">light tee · left chest near heart</div>
+      <div class="tshirt-price">&#8364;28 <span style="font-size:11px;color:var(--dim)">+ shipping</span></div>
+      <div class="tshirt-donate">&#8594; &#8364;14 donated to radnaakcija.rs</div>
+      <button class="buy-btn" onclick="alert('Coming soon!')">Buy this shirt &#8599;</button>
+    </div>
+  </div>
+
+  <!-- 8. man woman -->
+  <div class="tshirt-card">
+    <div class="tshirt-canvas" style="background:#0d1b2a">
+      <svg viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg">
+        <text x="14" y="68" font-family="'Courier New',monospace" font-size="9" fill="#243548" letter-spacing="0.5">$ man woman</text>
+        <line x1="14" y1="78" x2="186" y2="78" stroke="#1e3550" stroke-width="0.5"/>
+        <text x="100" y="116" text-anchor="middle" font-family="'Courier New',monospace" font-size="14" fill="#e8a020" letter-spacing="0.5">No manual entry</text>
+        <text x="100" y="138" text-anchor="middle" font-family="'Courier New',monospace" font-size="14" fill="#e8a020" letter-spacing="0.5">for woman</text>
+        <text x="14" y="168" font-family="'Courier New',monospace" font-size="9" fill="#3a5070">See also: mystery(7)</text>
+        <text x="14" y="186" font-family="'Courier New',monospace" font-size="9" fill="#3a5070">intuition(3) magic(1)</text>
+        <text x="100" y="234" text-anchor="middle" font-family="'Courier New',monospace" font-size="8" fill="#1e3550" letter-spacing="1">uwp.rs</text>
+      </svg>
+    </div>
+    <div class="tshirt-info">
+      <div class="tshirt-name">man woman</div>
+      <div class="tshirt-meta">dark tee · chest print</div>
+      <div class="tshirt-price">€28 <span style="font-size:11px;color:var(--dim)">+ shipping</span></div>
+      <div class="tshirt-donate">→ €14 donated to radnaakcija.rs</div>
+      <button class="buy-btn" onclick="alert('Coming soon — Printful store launching shortly!')">Buy this shirt ↗</button>
+    </div>
+  </div>
+
+  <!-- 9. kill -9 monday -->
+  <div class="tshirt-card">
+    <div class="tshirt-canvas" style="background:#0e0e0e">
+      <svg viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg">
+        <text x="100" y="72" text-anchor="middle" font-family="'Courier New',monospace" font-size="9" fill="#2a2a2a" letter-spacing="1">$ sudo</text>
+        <text x="100" y="112" text-anchor="middle" font-family="'Courier New',monospace" font-size="24" font-weight="700" fill="#f0ede8">kill -9</text>
+        <text x="100" y="158" text-anchor="middle" font-family="'Courier New',monospace" font-size="30" font-weight="700" fill="#e24b4a">monday</text>
+        <text x="100" y="186" text-anchor="middle" font-family="'Courier New',monospace" font-size="8" fill="#2a2a2a" letter-spacing="0.5">Terminated · pid 1</text>
+        <text x="100" y="234" text-anchor="middle" font-family="'Courier New',monospace" font-size="8" fill="#1a1a1a" letter-spacing="1">uwp.rs</text>
+      </svg>
+    </div>
+    <div class="tshirt-info">
+      <div class="tshirt-name">kill -9 monday</div>
+      <div class="tshirt-meta">dark tee · chest print · universal</div>
+      <div class="tshirt-price">€28 <span style="font-size:11px;color:var(--dim)">+ shipping</span></div>
+      <div class="tshirt-donate">→ €14 donated to radnaakcija.rs</div>
+      <button class="buy-btn" onclick="alert('Coming soon — Printful store launching shortly!')">Buy this shirt ↗</button>
+    </div>
+  </div>
+
+</div>
+
+<div class="section-label" style="padding-top:0">How it works</div>
+<div class="how">
+  <div class="how-card">
+    <div class="how-n">01 · you</div>
+    <div class="how-title">Pick a shirt</div>
+    <div class="how-body">Choose your design, click buy. We use Printful — print on demand, ships directly to you. No stock, no waste.</div>
+  </div>
+  <div class="how-card">
+    <div class="how-n">02 · math</div>
+    <div class="how-title">€28 − €14 = €14</div>
+    <div class="how-body">Shirt costs ~€14 to print and ship. You pay €28. The full €14 margin goes to radnaakcija.rs. Nothing kept.</div>
+  </div>
+  <div class="how-card">
+    <div class="how-n">03 · impact</div>
+    <div class="how-title">Neighbors help neighbors</div>
+    <div class="how-body">Your €14 funds platform hosting, local coordinators in Novi Sad, Niš and Kragujevac, and the community that's building there.</div>
+  </div>
+</div>
+
+<footer>
+  <span>uwp.rs · United We Program d.o.o. · Belgrade</span>
+  <span><a href="https://radnaakcija.rs" style="color:var(--amber);text-decoration:none">radnaakcija.rs ↗</a></span>
+</footer>
+
+</body>
+</html>

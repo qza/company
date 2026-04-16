@@ -5,18 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>United We Program</title>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Syne+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
-    --bg: #f5f2ed;
-    --ink: #0e0e0e;
-    --mid: #6b6b6b;
-    --dim: #b0aca5;
-    --accent: #c8440a;
-    --border: #d9d4cc;
-    --sans: 'Syne', sans-serif;
-    --mono: 'Syne Mono', monospace;
+    /* local aliases for readability — map to shared tokens */
+    --bg:     var(--light-bg);
+    --ink:    var(--light-ink);
+    --mid:    var(--light-mid);
+    --dim:    var(--light-dim);
+    --accent: var(--red);
+    --border: var(--light-border);
+    --sans:   var(--font-syne);
+    --mono:   var(--font-mono);
   }
 
   html { scroll-behavior: smooth; }
