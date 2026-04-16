@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>United We Program</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Syne+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    /* local aliases for readability — map to shared tokens */
+    --bg:     var(--light-bg);
+    --ink:    var(--light-ink);
+    --mid:    var(--light-mid);
+    --dim:    var(--light-dim);
+    --accent: var(--red);
+    --border: var(--light-border);
+    --sans:   var(--font-syne);
+    --mono:   var(--font-mono);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ── GRAIN OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0.4;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 50;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 48px;
+    background: var(--bg);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s;
+  }
+  nav.scrolled { border-color: var(--border); }
+
+  .nav-logo {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--accent); }
+
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--mid);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+
+  /* ── HERO ── */
+  .hero {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 140px 48px 80px;
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .hero-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.1s;
+  }
+
+  .hero-title {
+    font-size: clamp(52px, 8vw, 96px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -2px;
+    color: var(--ink);
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards 0.2s;
+  }
+  .hero-title em {
+    font-style: normal;
+    color: var(--accent);
+  }
+
+  .hero-body {
+    max-width: 520px;
+    font-size: 17px;
+    font-weight: 400;
+    color: var(--mid);
+    line-height: 1.7;
+    margin-bottom: 56px;
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards 0.35s;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards 0.5s;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 28px;
+    background: var(--ink);
+    color: var(--bg);
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--accent); transform: translateY(-1px); }
+
+  .btn-ghost {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--mid);
+    text-decoration: none;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 2px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .btn-ghost:hover { color: var(--ink); border-color: var(--ink); }
+
+  /* ── DIVIDER ── */
+  .rule {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 48px;
+    border: none;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ── WHAT WE DO ── */
+  .work {
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+    padding: 80px 48px;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 64px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.7s;
+    position: relative;
+  }
+
+  #pipeline-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .work-label, .work-grid {
+    position: relative;
+    z-index: 1;
+  }
+
+  .work-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--dim);
+    padding-top: 4px;
+  }
+
+  .work-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .work-card {
+    background: var(--bg);
+    padding: 32px;
+    transition: background 0.2s;
+  }
+  .work-card:hover { background: #eeebe4; }
+
+  .work-card-num {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--dim);
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+  }
+  .work-card-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 10px;
+    letter-spacing: -0.3px;
+  }
+  .work-card-body {
+    font-size: 13px;
+    color: var(--mid);
+    line-height: 1.65;
+  }
+
+  /* ── PROJECTS ── */
+  .projects {
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+    padding: 80px 48px 80px;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 64px;
+    position: relative;
+  }
+
+  #activity-canvas {
+    position: absolute;
+    top: 104px;
+    left: 48px;
+    width: 280px;
+    height: 386px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .projects .work-label, .project-list {
+    position: relative;
+    z-index: 1;
+  }
+
+  .project-list { display: flex; flex-direction: column; gap: 1px; background: var(--border); border: 1px solid var(--border); }
+
+  .project-item {
+    background: var(--bg);
+    padding: 28px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .project-item:hover { background: #eeebe4; }
+  .project-item:hover .project-arrow { transform: translate(3px, -3px); }
+
+  .project-info {}
+  .project-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 4px;
+    letter-spacing: -0.2px;
+  }
+  .project-desc { font-size: 12px; color: var(--mid); }
+  .project-tag {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(200,68,10,0.08);
+    padding: 3px 8px;
+    margin-top: 2px;
+    display: inline-block;
+  }
+  .project-arrow {
+    font-size: 18px;
+    color: var(--dim);
+    transition: transform 0.2s;
+    margin-left: 16px;
+    flex-shrink: 0;
+  }
+
+  /* ── CONTACT ── */
+  .contact {
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+    padding: 80px 48px 100px;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 64px;
+  }
+
+  .contact-body { }
+  .contact-line {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.8px;
+    line-height: 1.2;
+    margin-bottom: 24px;
+  }
+  .contact-line em { font-style: normal; color: var(--accent); }
+  .contact-email {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--ink);
+    padding-bottom: 2px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .contact-email:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 24px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  footer span {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--mid);
+    letter-spacing: 0.5px;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 20px 24px; }
+    .nav-links { display: none; }
+    .hero { padding: 120px 24px 60px; }
+    .rule { padding: 0 24px; }
+    .work, .projects, .contact { padding: 60px 24px; grid-template-columns: 1fr; gap: 32px; }
+    .work-grid { grid-template-columns: 1fr; }
+    footer { padding: 20px 24px; flex-direction: column; gap: 8px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="/" class="nav-logo">UWP<span>.</span></a>
+  <div class="nav-links">
+    <a href="#work">Work</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+    <a href="github_pages_cv.html">CV</a>
+
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-label">// United We Program d.o.o.</div>
+  <h1 class="hero-title">
+    Engineering<br>
+    that <em>matters.</em>
+  </h1>
+  <p class="hero-body">
+    We build digital products at the intersection of technology and social impact — from fintech platforms and distributed systems to civic tools that strengthen communities.
+  </p>
+  <div class="hero-cta">
+    <a href="#contact" class="btn-primary">Get in touch →</a>
+    <a href="#projects" class="btn-ghost">See our work</a>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section id="work" class="work">
+  <canvas id="pipeline-canvas"></canvas>
+  <div class="work-label">What we do</div>
+  <div class="work-grid">
+    <div class="work-card">
+      <div class="work-card-num">01</div>
+      <div class="work-card-title">Product Engineering</div>
+      <div class="work-card-body">Full-cycle product delivery — from architecture and design to deployment. We own outcomes, not just tickets.</div>
+    </div>
+    <div class="work-card">
+      <div class="work-card-num">02</div>
+      <div class="work-card-title">Engineering Leadership</div>
+      <div class="work-card-body">Team building, technical strategy, and fractional CTO services for companies that need senior judgment without a full-time hire.</div>
+    </div>
+    <div class="work-card">
+      <div class="work-card-num">03</div>
+      <div class="work-card-title">Civic Technology</div>
+      <div class="work-card-body">Platforms built for communities — social impact, mutual aid, participatory tools. Technology with a reason beyond revenue.</div>
+    </div>
+    <div class="work-card">
+      <div class="work-card-num">04</div>
+      <div class="work-card-title">Grant-funded Delivery</div>
+      <div class="work-card-body">Experienced with EU, Norwegian, and UNICEF-funded programmes. We understand donor standards and deliver accordingly.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section id="projects" class="projects">
+  <canvas id="activity-canvas"></canvas>
+  <div class="work-label">Selected work</div>
+  <div class="project-list">
+    <a href="https://radnaakcija.rs" target="_blank" class="project-item">
+      <div class="project-info">
+        <div class="project-name">radnaakcija.rs</div>
+        <div class="project-desc">Neighbor-to-neighbor mutual aid platform — Belgrade, Novi Sad, Niš, Kragujevac</div>
+        <span class="project-tag">Civic tech · Live</span>
+      </div>
+      <div class="project-arrow">↗</div>
+    </a>
+    <div class="project-item" style="cursor:default">
+      <div class="project-info">
+        <div class="project-name">rockIOT — air quality platform</div>
+        <div class="project-desc">IoT platform measuring air quality across Serbian schools. Norway & UNICEF funded.</div>
+        <span class="project-tag">Civic tech · Delivered</span>
+      </div>
+    </div>
+    <div class="project-item" style="cursor:default">
+      <div class="project-info">
+        <div class="project-name">blockchain trading platform</div>
+        <div class="project-desc">Blockchain trading platform — public site, customer apps, backend services. Stockholm.</div>
+        <span class="project-tag">Fintech · Delivered</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section id="contact" class="contact">
+  <div class="work-label">Contact</div>
+  <div class="contact-body">
+    <div class="contact-line">Let's build something <em>worth building.</em></div>
+    <a href="mailto:kokovic.zoran@gmail.com" class="contact-email">
+      kokovic.zoran@gmail.com ↗
+    </a>
+  </div>
+</section>
+
+<footer>
+  <span>United We Program d.o.o. · Belgrade, Serbia</span>
+  <span>uwp.rs · © 2026</span>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  });
+</script>
+
+<script>
+(function () {
+  const canvas = document.getElementById('pipeline-canvas');
+  const ctx = canvas.getContext('2d');
+
+  const PIPE_COLOR   = 'rgba(200,68,10,0.18)';
+  const NODE_COLOR   = 'rgba(200,68,10,0.35)';
+  const PACKET_COLOR = 'rgba(200,68,10,0.80)';
+  const PACKET_W = 10;
+  const PACKET_H = 4;
+
+  // Pipeline layout — defined as fractions of canvas size, built on resize
+  let pipes = [];   // each pipe: { x1, y1, x2, y2, len }
+  let nodes = [];   // { x, y, r, pulse, pulseAge }
+  let packets = []; // { pipeIdx, t, speed }
+
+  function buildLayout(W, H) {
+    pipes = [];
+    nodes = [];
+    packets = [];
+
+    // 7 horizontal pipes spread evenly across the full height
+    const pipeYs = [0.12, 0.24, 0.36, 0.50, 0.62, 0.76, 0.90].map(f => f * H);
+    const xPad = 0.03 * W;
+
+    // Each pipe has a slight stagger on left/right ends for variety
+    const offsets = [0, 0.05, 0, 0.08, 0.03, 0, 0.05];
+    const mainPipeIdxs = pipeYs.map((y, i) => {
+      const x1 = xPad + offsets[i] * W;
+      const x2 = W - xPad - offsets[(i + 3) % offsets.length] * W;
+      pipes.push({ x1, y1: y, x2, y2: y });
+      return pipes.length - 1;
+    });
+
+    // Vertical connectors — 5 columns across the width
+    const vxs = [0.18, 0.32, 0.50, 0.68, 0.84].map(f => f * W);
+    vxs.forEach((cx, ci) => {
+      // Connect 2 adjacent pipes per connector, picked by offset
+      const fromPipe = ci % (pipeYs.length - 1);
+      const toPipe   = fromPipe + 1;
+      const y1 = pipeYs[fromPipe];
+      const y2 = pipeYs[toPipe];
+      // Only draw if cx falls within both pipes' x range
+      const p1 = pipes[mainPipeIdxs[fromPipe]];
+      const p2 = pipes[mainPipeIdxs[toPipe]];
+      if (cx >= Math.min(p1.x1, p1.x2) && cx <= Math.max(p1.x1, p1.x2) &&
+          cx >= Math.min(p2.x1, p2.x2) && cx <= Math.max(p2.x1, p2.x2)) {
+        pipes.push({ x1: cx, y1, x2: cx, y2 });
+        nodes.push({ x: cx, y: y1, r: 2.5, pulse: 0 });
+        nodes.push({ x: cx, y: y2, r: 2.5, pulse: 0 });
+      }
+    });
+
+    // Add a second vertical connector tier between non-adjacent pipes
+    const vxs2 = [0.25, 0.60, 0.78].map(f => f * W);
+    vxs2.forEach((cx, ci) => {
+      const fromPipe = (ci * 2 + 1) % (pipeYs.length - 2);
+      const toPipe   = fromPipe + 2;
+      const y1 = pipeYs[fromPipe];
+      const y2 = pipeYs[toPipe];
+      const p1 = pipes[mainPipeIdxs[fromPipe]];
+      const p2 = pipes[mainPipeIdxs[toPipe]];
+      if (cx >= Math.min(p1.x1, p1.x2) && cx <= Math.max(p1.x1, p1.x2) &&
+          cx >= Math.min(p2.x1, p2.x2) && cx <= Math.max(p2.x1, p2.x2)) {
+        pipes.push({ x1: cx, y1, x2: cx, y2 });
+        nodes.push({ x: cx, y: y1, r: 2.5, pulse: 0 });
+        nodes.push({ x: cx, y: y2, r: 2.5, pulse: 0 });
+      }
+    });
+
+    // Compute lengths
+    pipes = pipes.map(p => ({ ...p, len: Math.hypot(p.x2 - p.x1, p.y2 - p.y1) }));
+
+    // Packets — 2 per horizontal pipe, 1 per vertical
+    mainPipeIdxs.forEach(pi => {
+      for (let i = 0; i < 2; i++) {
+        packets.push({
+          pipeIdx: pi,
+          t: Math.random(),
+          speed: (0.00014 + Math.random() * 0.00010) * (Math.random() < 0.5 ? 1 : -1)
+        });
+      }
+    });
+    for (let i = mainPipeIdxs.length; i < pipes.length; i++) {
+      packets.push({ pipeIdx: i, t: Math.random(), speed: 0.00010 + Math.random() * 0.00007 });
+    }
+  }
+
+  function resize() {
+    const rect = canvas.parentElement.getBoundingClientRect();
+    canvas.width  = rect.width;
+    canvas.height = rect.height;
+    buildLayout(canvas.width, canvas.height);
+  }
+
+  function drawPipe(p) {
+    ctx.beginPath();
+    ctx.moveTo(p.x1, p.y1);
+    ctx.lineTo(p.x2, p.y2);
+    ctx.strokeStyle = PIPE_COLOR;
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  }
+
+  function drawNode(n) {
+    ctx.beginPath();
+    ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+    ctx.fillStyle = NODE_COLOR;
+    ctx.fill();
+
+    if (n.pulse > 0) {
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, n.r + n.pulse * 12, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(200,68,10,${0.25 * n.pulse})`;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+  }
+
+  function drawPacket(pkt) {
+    const p = pipes[pkt.pipeIdx];
+    const t = Math.max(0, Math.min(1, pkt.t));
+    const x = p.x1 + (p.x2 - p.x1) * t;
+    const y = p.y1 + (p.y2 - p.y1) * t;
+    const dx = p.x2 - p.x1;
+    const dy = p.y2 - p.y1;
+    const angle = Math.atan2(dy, dx);
+
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(angle);
+    ctx.fillStyle = PACKET_COLOR;
+    ctx.fillRect(-PACKET_W / 2, -PACKET_H / 2, PACKET_W, PACKET_H);
+    ctx.restore();
+  }
+
+  let last = null;
+  function loop(ts) {
+    if (!last) last = ts;
+    const dt = ts - last;
+    last = ts;
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    pipes.forEach(drawPipe);
+    nodes.forEach(n => {
+      if (n.pulse > 0) {
+        n.pulse = Math.max(0, n.pulse - dt * 0.0012);
+      }
+      drawNode(n);
+    });
+
+    packets.forEach(pkt => {
+      pkt.t += pkt.speed * dt;
+      // Bounce at ends
+      if (pkt.t > 1) { pkt.t = 1; pkt.speed *= -1; triggerNodeAt(pkt.pipeIdx, 1); }
+      if (pkt.t < 0) { pkt.t = 0; pkt.speed *= -1; triggerNodeAt(pkt.pipeIdx, 0); }
+      drawPacket(pkt);
+    });
+
+    requestAnimationFrame(loop);
+  }
+
+  function triggerNodeAt(pipeIdx, end) {
+    const p = pipes[pipeIdx];
+    const tx = end === 1 ? p.x2 : p.x1;
+    const ty = end === 1 ? p.y2 : p.y1;
+    nodes.forEach(n => {
+      if (Math.abs(n.x - tx) < 4 && Math.abs(n.y - ty) < 4) {
+        n.pulse = 1;
+      }
+    });
+  }
+
+  resize();
+  window.addEventListener('resize', resize);
+  requestAnimationFrame(loop);
+})();
+</script>
+
+<script>
+(function () {
+  const canvas = document.getElementById('activity-canvas');
+  const ctx = canvas.getContext('2d');
+
+  const CELL = 12;   // cell size px
+  const GAP  = 3;    // gap between cells
+  const STEP = CELL + GAP;
+
+  let cells = [];    // { x, y, level, target, speed }
+
+  function buildGrid(W, H) {
+    cells = [];
+    const PAD  = 32;
+    const cols = Math.floor((W - PAD * 2) / STEP);
+    const rows = Math.floor((H - PAD * 2) / STEP);
+    const offX = PAD + (W - PAD * 2 - cols * STEP) / 2;
+    const offY = PAD + (H - PAD * 2 - rows * STEP) / 2;
+
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        cells.push({
+          x: offX + c * STEP,
+          y: offY + r * STEP,
+          level: Math.random(),
+          target: Math.random(),
+          speed: 0.0003 + Math.random() * 0.0005,
+          // stagger initial phase
+          phase: Math.random() * Math.PI * 2,
+        });
+      }
+    }
+  }
+
+  function resize() {
+    const rect = canvas.getBoundingClientRect();
+    canvas.width  = rect.width;
+    canvas.height = rect.height;
+    buildGrid(canvas.width, canvas.height);
+  }
+
+  let last = null;
+  function loop(ts) {
+    if (!last) last = ts;
+    const dt = ts - last;
+    last = ts;
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    cells.forEach(cell => {
+      // Slowly drift level toward target
+      const diff = cell.target - cell.level;
+      cell.level += diff * cell.speed * dt;
+
+      // When close to target, pick a new target
+      if (Math.abs(diff) < 0.01) {
+        cell.target = Math.random();
+        cell.speed  = 0.0003 + Math.random() * 0.0005;
+      }
+
+      // Only draw cells with some activity — sparse feel
+      if (cell.level < 0.15) return;
+
+      const alpha = cell.level * 0.22;
+      ctx.fillStyle = `rgba(200,68,10,${alpha.toFixed(3)})`;
+      ctx.fillRect(cell.x, cell.y, CELL, CELL);
+    });
+
+    requestAnimationFrame(loop);
+  }
+
+  resize();
+  window.addEventListener('resize', resize);
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

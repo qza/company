@@ -4,166 +4,250 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Zoran Koković — CV</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Syne+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
-    --navy: #0d1b2a;
-    --navy-mid: #162333;
-    --navy-light: #1e2f42;
-    --border: #243548;
-    --amber: #e8a020;
-    --amber-dim: #c47d10;
-    --white: #f0ede8;
-    --muted: #8a9bb0;
-    --dim: #4a6070;
-    --serif: 'DM Serif Display', Georgia, serif;
-    --sans: 'DM Sans', system-ui, sans-serif;
+    --bg:     var(--light-bg);
+    --ink:    var(--light-ink);
+    --mid:    var(--light-mid);
+    --dim:    var(--light-dim);
+    --accent: var(--red);
+    --border: var(--light-border);
+    --sans:   var(--font-syne);
+    --mono:   var(--font-mono);
+
+    /* CV-specific — sidebar and cards use slightly darker tints of the light bg */
+    --cv-sidebar-bg: #ede9e2;
+    --cv-card-bg:    #e8e4dc;
+    --cv-sidebar-border: var(--light-border);
+    --cv-muted: #4a4a4a;
+    --cv-dim:   #6b6b6b;
+    --cv-highlight: var(--red);
+    --cv-highlight-dim: #a33508;
   }
 
   @page { size: A4; margin: 0; }
 
+  /* ── SCREEN CHROME ── */
   body {
-    background: var(--navy);
-    color: var(--white);
+    background: var(--bg);
+    color: var(--ink);
     font-family: var(--sans);
-    font-size: 9.5pt;
-    line-height: 1.55;
+    font-size: 16px;
+    line-height: 1.6;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
     text-rendering: optimizeLegibility;
   }
 
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0.4;
+  }
+
+  /* ── NAV — identical markup to company site ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 50;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 48px;
+    background: var(--bg);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s;
+  }
+  nav.scrolled { border-color: var(--border); }
+
+  .nav-logo {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--accent); }
+
+  .nav-links { display: flex; gap: 32px; align-items: center; }
+  .nav-links a {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--mid);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+
+  .btn-print {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    background: var(--ink);
+    color: var(--bg);
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-print:hover { background: var(--accent); }
+
+  /* ── CV WRAPPER ── */
+  .cv-wrapper {
+    padding: 100px 24px 60px;
+    display: flex;
+    justify-content: center;
+  }
+
+  /* ── PAGE — fluid on screen, A4 only for print ── */
   .page {
-    width: 210mm;
-    min-height: 297mm;
-    margin: 0 auto;
+    width: 100%;
+    max-width: 980px;
     display: grid;
-    grid-template-columns: 64mm 1fr;
+    grid-template-columns: 260px 1fr;
+    box-shadow: 0 4px 40px rgba(0,0,0,0.10);
+    font-size: 14px;
+    line-height: 1.6;
   }
 
   /* ── LEFT SIDEBAR ── */
   .sidebar {
-    background: var(--navy-mid);
-    padding: 10mm 7mm 10mm 8mm;
-    border-right: 1px solid var(--border);
+    background: var(--cv-sidebar-bg);
+    padding: 48px 28px 48px 32px;
+    border-right: 1px solid var(--cv-sidebar-border);
     display: flex;
     flex-direction: column;
-    gap: 7mm;
+    gap: 28px;
   }
 
-  .name-block { padding-bottom: 6mm; border-bottom: 1px solid var(--border); }
+  .name-block { padding-bottom: 24px; border-bottom: 1px solid var(--cv-sidebar-border); }
 
   .name-block .given {
-    font-family: var(--serif);
-    font-size: 22pt;
+    font-family: var(--sans);
+    font-size: 36px;
+    font-weight: 800;
     line-height: 1;
-    color: var(--white);
+    color: var(--ink);
     letter-spacing: -0.5px;
   }
   .name-block .family {
-    font-family: var(--serif);
-    font-size: 22pt;
+    font-family: var(--sans);
+    font-size: 36px;
+    font-weight: 800;
     line-height: 1;
-    color: var(--amber);
+    color: var(--accent);
     letter-spacing: -0.5px;
-    font-style: italic;
   }
   .name-block .title-line {
-    margin-top: 3mm;
-    font-size: 7.5pt;
-    font-weight: 300;
-    color: var(--muted);
+    margin-top: 10px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--cv-muted);
     letter-spacing: 1.8px;
     text-transform: uppercase;
   }
 
-  .sidebar-section { display: flex; flex-direction: column; gap: 2mm; }
+  .sidebar-section { display: flex; flex-direction: column; gap: 6px; }
   .sidebar-label {
-    font-size: 6.5pt;
-    font-weight: 500;
+    font-size: 10px;
+    font-weight: 600;
     letter-spacing: 2px;
     text-transform: uppercase;
-    color: var(--amber);
-    margin-bottom: 1.5mm;
+    color: var(--accent);
+    margin-bottom: 4px;
   }
   .sidebar-item {
-    font-size: 8pt;
-    color: var(--muted);
+    font-size: 13px;
+    color: var(--cv-muted);
     line-height: 1.5;
   }
-  .sidebar-item a { color: var(--muted); text-decoration: none; }
-  .sidebar-item strong { color: var(--white); font-weight: 400; }
+  .sidebar-item a { color: var(--cv-muted); text-decoration: none; }
+  .sidebar-item strong { color: var(--ink); font-weight: 600; }
 
-  .skill-group { margin-bottom: 3mm; }
+  .skill-group { margin-bottom: 10px; }
   .skill-group-name {
-    font-size: 7.5pt;
-    font-weight: 500;
-    color: var(--white);
-    margin-bottom: 1.5mm;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 5px;
   }
-  .skill-tags { display: flex; flex-wrap: wrap; gap: 1.5mm; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 4px; }
   .skill-tag {
-    font-size: 6.5pt;
-    padding: 1mm 2.5mm;
-    border: 0.5px solid var(--dim);
-    color: var(--muted);
+    font-size: 11px;
+    padding: 3px 8px;
+    border: 1px solid var(--cv-sidebar-border);
+    color: var(--cv-muted);
     letter-spacing: 0.3px;
   }
   .skill-tag.highlight {
-    border-color: var(--amber-dim);
-    color: var(--amber);
-    background: rgba(232,160,32,0.06);
+    border-color: var(--cv-highlight-dim);
+    color: var(--cv-highlight);
+    background: rgba(200,68,10,0.06);
   }
 
-  .edu-item { margin-bottom: 2.5mm; }
-  .edu-degree { font-size: 8pt; color: var(--white); font-weight: 400; }
-  .edu-school { font-size: 7.5pt; color: var(--muted); }
-  .edu-year { font-size: 7pt; color: var(--dim); }
+  .edu-item { margin-bottom: 8px; }
+  .edu-degree { font-size: 12px; color: var(--ink); font-weight: 500; }
+  .edu-school { font-size: 11px; color: var(--cv-muted); }
+  .edu-year { font-size: 10px; color: var(--cv-dim); }
 
   /* ── MAIN CONTENT ── */
   .main {
-    padding: 10mm 9mm 10mm 8mm;
+    background: var(--bg);
+    padding: 48px 40px 48px 36px;
     display: flex;
     flex-direction: column;
-    gap: 6mm;
+    gap: 28px;
   }
 
   .summary-block {
-    padding-bottom: 5mm;
+    padding-bottom: 24px;
     border-bottom: 1px solid var(--border);
   }
   .summary-block p {
-    font-size: 9.5pt;
-    font-weight: 300;
-    color: var(--white);
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--ink);
     line-height: 1.65;
-    max-width: 115mm;
     hyphens: auto;
     -webkit-hyphens: auto;
   }
   .summary-block p em {
-    font-style: italic;
-    color: var(--amber);
-    font-family: var(--serif);
-    font-size: 10pt;
+    font-style: normal;
+    color: var(--accent);
+    font-weight: 600;
   }
 
-  .section { display: flex; flex-direction: column; gap: 4mm; }
+  .section { display: flex; flex-direction: column; gap: 20px; }
 
   .section-header {
     display: flex;
     align-items: center;
-    gap: 3mm;
-    margin-bottom: 1mm;
+    gap: 10px;
+    margin-bottom: 4px;
   }
   .section-label {
-    font-size: 6.5pt;
+    font-size: 10px;
     letter-spacing: 2.5px;
     text-transform: uppercase;
-    font-weight: 500;
-    color: var(--amber);
+    font-weight: 600;
+    color: var(--accent);
+    white-space: nowrap;
   }
   .section-rule {
     flex: 1;
@@ -171,94 +255,99 @@
     background: var(--border);
   }
 
-  .role { position: relative; padding-left: 3.5mm; }
+  .role {
+    position: relative;
+    padding-left: 12px;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
   .role::before {
     content: '';
     position: absolute;
-    left: 0; top: 2mm;
+    left: 0; top: 4px;
     width: 1.5px;
-    height: calc(100% - 4mm);
+    height: calc(100% - 8px);
     background: var(--border);
   }
-  .role.current::before { background: var(--amber); }
+  .role.current::before { background: var(--accent); }
 
-  .role-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.8mm; }
+  .role-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2px; }
   .role-title {
-    font-family: var(--serif);
-    font-size: 11pt;
-    color: var(--white);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
     line-height: 1.2;
   }
   .role-period {
-    font-size: 7pt;
-    color: var(--dim);
+    font-size: 11px;
+    color: var(--cv-dim);
     white-space: nowrap;
-    margin-left: 3mm;
-    padding-top: 1mm;
-    font-weight: 300;
+    margin-left: 12px;
+    padding-top: 2px;
+    font-weight: 400;
   }
   .role-org {
-    font-size: 8pt;
-    color: var(--amber-dim);
-    font-weight: 400;
-    margin-bottom: 2mm;
+    font-size: 12px;
+    color: var(--cv-highlight-dim);
+    font-weight: 500;
+    margin-bottom: 8px;
     letter-spacing: 0.2px;
     overflow-wrap: break-word;
   }
 
-  .role-highlights { display: flex; flex-direction: column; gap: 1.2mm; }
+  .role-highlights { display: flex; flex-direction: column; gap: 6px; }
   .highlight-item {
-    display: flex;
-    gap: 2mm;
-    font-size: 8.5pt;
-    font-weight: 300;
-    color: var(--muted);
+    display: block;
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--cv-muted);
     line-height: 1.5;
+    padding-left: 14px;
+    text-indent: -14px;
     hyphens: auto;
     -webkit-hyphens: auto;
   }
+  .highlight-item::before {
+    content: '→\00a0';
+    color: var(--cv-dim);
+    font-size: 11px;
+  }
   .highlight-item strong {
+    color: var(--ink);
+    font-weight: 600;
     hyphens: none;
     -webkit-hyphens: none;
   }
-  .highlight-item::before {
-    content: '→';
-    color: var(--dim);
-    flex-shrink: 0;
-    font-size: 7pt;
-    margin-top: 1px;
-  }
-  .highlight-item strong { color: var(--white); font-weight: 400; }
 
-  .tag-row { display: flex; flex-wrap: wrap; gap: 1.5mm; margin-top: 2mm; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 12px; }
   .ftag {
-    font-size: 6.5pt;
-    padding: 0.8mm 2mm;
-    border: 0.5px solid var(--dim);
-    color: var(--dim);
+    font-size: 11px;
+    padding: 3px 8px;
+    border: 1px solid var(--border);
+    color: var(--cv-muted);
     letter-spacing: 0.3px;
   }
 
   .focus-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 2.5mm;
+    gap: 8px;
   }
   .focus-card {
-    background: var(--navy-light);
+    background: var(--cv-card-bg);
     border: 0.5px solid var(--border);
-    padding: 3mm 3.5mm;
+    padding: 12px 14px;
   }
   .focus-card-title {
-    font-size: 8pt;
-    color: var(--white);
-    font-weight: 400;
-    margin-bottom: 1mm;
+    font-size: 12px;
+    color: var(--ink);
+    font-weight: 600;
+    margin-bottom: 4px;
   }
   .focus-card-body {
-    font-size: 7.5pt;
-    color: var(--muted);
-    font-weight: 300;
+    font-size: 12px;
+    color: var(--cv-muted);
+    font-weight: 400;
     line-height: 1.5;
     hyphens: auto;
     -webkit-hyphens: auto;
@@ -266,26 +355,96 @@
 
   .footer-strip {
     margin-top: auto;
-    padding-top: 4mm;
+    padding-top: 16px;
     border-top: 0.5px solid var(--border);
     display: flex;
     justify-content: space-between;
     align-items: center;
   }
   .footer-strip span {
-    font-size: 7pt;
-    color: var(--dim);
+    font-size: 11px;
+    color: var(--cv-dim);
     letter-spacing: 0.5px;
   }
-  .footer-amber { color: var(--amber-dim) !important; }
+  .footer-accent { color: var(--cv-highlight-dim) !important; }
 
+  /* ── PRINT — restore A4 fixed layout ── */
   @media print {
-    body { background: var(--navy); }
-    .page { width: 210mm; }
+    body { background: var(--bg); }
+    body::before { display: none; }
+    nav { display: none; }
+    .cv-wrapper { padding: 0; }
+    .page {
+      box-shadow: none;
+      width: 210mm;
+      max-width: none;
+      grid-template-columns: 64mm 1fr;
+      font-size: 9.5pt;
+    }
+    .sidebar { padding: 10mm 7mm 10mm 8mm; gap: 7mm; }
+    .name-block { padding-bottom: 6mm; }
+    .name-block .given, .name-block .family { font-size: 22pt; }
+    .name-block .title-line { font-size: 7.5pt; margin-top: 3mm; }
+    .sidebar-section { gap: 2mm; }
+    .sidebar-label { font-size: 6.5pt; margin-bottom: 1.5mm; }
+    .sidebar-item { font-size: 8pt; }
+    .skill-group { margin-bottom: 3mm; }
+    .skill-group-name { font-size: 7.5pt; margin-bottom: 1.5mm; }
+    .skill-tags { gap: 1.5mm; }
+    .skill-tag { font-size: 6.5pt; padding: 1mm 2.5mm; }
+    .edu-item { margin-bottom: 2.5mm; }
+    .edu-degree { font-size: 8pt; }
+    .edu-school { font-size: 7.5pt; }
+    .edu-year { font-size: 7pt; }
+    .main { padding: 10mm 9mm 10mm 8mm; gap: 6mm; }
+    .summary-block { padding-bottom: 5mm; }
+    .summary-block p { font-size: 9.5pt; max-width: 115mm; }
+    .section { gap: 4mm; }
+    .section-header { gap: 3mm; margin-bottom: 1mm; }
+    .section-label { font-size: 6.5pt; }
+    .role { padding-left: 3.5mm; }
+    .role::before { top: 2mm; height: calc(100% - 4mm); }
+    .role-header { margin-bottom: 0.8mm; }
+    .role-title { font-size: 11pt; }
+    .role-period { font-size: 7pt; margin-left: 3mm; }
+    .role-org { font-size: 8pt; margin-bottom: 2mm; }
+    .role-highlights { gap: 1.2mm; }
+    .highlight-item { font-size: 8.5pt; padding-left: 4mm; text-indent: -4mm; }
+    .highlight-item::before { font-size: 7pt; }
+    .tag-row { gap: 1.5mm; margin-top: 2mm; }
+    .ftag { font-size: 6.5pt; padding: 0.8mm 2mm; }
+    .focus-grid { gap: 2.5mm; }
+    .focus-card { padding: 3mm 3.5mm; }
+    .focus-card-title { font-size: 8pt; margin-bottom: 1mm; }
+    .focus-card-body { font-size: 7.5pt; }
+    .footer-strip { padding-top: 4mm; }
+    .footer-strip span { font-size: 7pt; }
+  }
+
+  /* ── MOBILE ── */
+  @media screen and (max-width: 700px) {
+    nav { padding: 20px 24px; }
+    .nav-links { display: none; }
+    .cv-wrapper { padding: 80px 0 0; }
+    .page { grid-template-columns: 1fr; }
+    .sidebar { border-right: none; border-bottom: 1px solid var(--cv-sidebar-border); }
   }
 </style>
 </head>
 <body>
+
+<!-- ── NAV — same as company site ── -->
+<nav id="nav">
+  <a href="index.html" class="nav-logo">UWP<span>.</span></a>
+  <div class="nav-links">
+    <a href="index.html#work">Work</a>
+    <a href="index.html#projects">Projects</a>
+    <a href="index.html#contact">Contact</a>
+    <button class="btn-print" onclick="window.print()">Print PDF</button>
+  </div>
+</nav>
+
+<div class="cv-wrapper">
 <div class="page">
 
   <!-- ═══ SIDEBAR ═══ -->
@@ -371,13 +530,29 @@
         <div class="edu-school">Faculty of Organizational Sciences, Belgrade</div>
         <div class="edu-year">2002 – 2007</div>
       </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Certifications</div>
       <div class="edu-item">
-        <div class="edu-degree">Machine Learning Foundations</div>
-        <div class="edu-school">Coursera</div>
+        <div class="edu-degree"><a href="https://www.coursera.org/account/accomplishments/verify/RWRCLFSXXAAY" target="_blank" style="color:inherit;text-decoration:underline;text-decoration-color:var(--cv-dim)">How to Manage a Remote Team ↗</a></div>
+        <div class="edu-school">Coursera · Apr 2021</div>
       </div>
       <div class="edu-item">
-        <div class="edu-degree">Functional Programming in Scala</div>
-        <div class="edu-school">Coursera / EPFL</div>
+        <div class="edu-degree"><a href="https://www.coursera.org/account/accomplishments/verify/EGCZZ5LTVZ2S" target="_blank" style="color:inherit;text-decoration:underline;text-decoration-color:var(--cv-dim)">Machine Learning Foundations ↗</a></div>
+        <div class="edu-school">Coursera · May 2019</div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-degree"><a href="https://www.coursera.org/account/accomplishments/verify/UYUUJFJNMD97" target="_blank" style="color:inherit;text-decoration:underline;text-decoration-color:var(--cv-dim)">Functional Programming in Scala ↗</a></div>
+        <div class="edu-school">Coursera / EPFL · Jun 2016</div>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Publications</div>
+      <div class="edu-item">
+        <div class="edu-degree"><a href="https://link.springer.com/chapter/10.1007/978-1-84800-221-0_43" target="_blank" style="color:inherit;text-decoration:underline;text-decoration-color:var(--cv-dim)">Enterprise Modeling for Interoperability Problem Solving ↗</a></div>
+        <div class="edu-school">Springer — Enterprise Interoperability III</div>
       </div>
     </div>
 
@@ -394,10 +569,10 @@
 
     <div class="summary-block">
       <p>
-        Technical leader with 15+ years building and shipping digital products — fintech, civic tech, IoT, blockchain. I've spent most of my career being <em>the person who made things happen</em>: designing products, building teams from scratch, managing delivery across time zones, navigating legal and organizational complexity, and keeping stakeholders aligned.
+        Technical leader with 15+ years building and shipping digital products — regulated government infrastructure, fintech, civic tech, IoT, blockchain. Currently leading engineering on Sweden's DIGG-regulated secure communications platform while founding a civic tech initiative in Serbia. I've spent most of my career being <em>the person who made things happen</em>: designing systems, building teams from scratch, navigating legal and organisational complexity, and keeping stakeholders aligned across time zones and languages.
       </p>
       <p style="margin-top:2.5mm">
-        Currently focused on <em>civic technology and social impact</em> — applying engineering leadership to platforms that strengthen communities, with active projects in Serbia and the Western Balkans region.
+        Focused on work where <em>engineering and social impact intersect</em> — platforms that serve people, communities, or public institutions. Equally at home in a regulated compliance backlog and a grant application to the EU Delegation.
       </p>
     </div>
 
@@ -418,8 +593,8 @@
         <div class="role-highlights">
           <div class="highlight-item">Built and launched a <strong>neighbor-to-neighbor mutual aid platform</strong> — full product cycle from concept to live deployment, zero external budget</div>
           <div class="highlight-item">Designed the <strong>trust architecture</strong>: dual identity verification, blind mutual ratings, action history — civic tech in service of social cohesion</div>
-          <div class="highlight-item">Developing <strong>grant funding strategy</strong> for expansion across 4 Serbian cities — EU Delegation, Norwegian Embassy, Western Balkans Fund</div>
-          <div class="highlight-item">Registering non-profit entity; managing donor relations, impact reporting, and legal setup</div>
+          <div class="highlight-item">Preparing <strong>grant funding applications</strong> for expansion across 4 Serbian cities — targeting EU Delegation, Norwegian Embassy, and Western Balkans Fund</div>
+          <div class="highlight-item">Registering non-profit entity; building donor relations and impact reporting framework ahead of first funding round</div>
         </div>
         <div class="tag-row">
           <span class="ftag">Civic tech</span>
@@ -430,11 +605,32 @@
         </div>
       </div>
 
-      <!-- Goobit -->
+      <!-- ITSL -->
       <div class="role current">
         <div class="role-header">
+          <div class="role-title">Lead Engineer &amp; Partner</div>
+          <div class="role-period">2025 – present</div>
+        </div>
+        <div class="role-org">ITSL — Stockholm &nbsp;·&nbsp; <span style="color:var(--cv-highlight-dim)">Swedish DIGG-regulated secure communications</span></div>
+        <div class="role-highlights">
+          <div class="highlight-item"><strong>Led engineering on a multi-service secure messaging platform</strong> delivering Sweden's government digital communication certification — owned integration design, protocol compliance, and cross-service contracts end to end</div>
+          <div class="highlight-item">Built the team's <strong>AI-augmented engineering infrastructure</strong> from scratch — custom agent harness, automated CI/review/labeling pipelines, and a cross-session continuity system</div>
+          <div class="highlight-item">Authored the <strong>regulatory certification readiness analysis</strong> — translated government compliance requirements into a structured engineering backlog, scored against test framework cases</div>
+        </div>
+        <div class="tag-row">
+          <span class="ftag">Regulated infrastructure</span>
+          <span class="ftag">AI-augmented engineering</span>
+          <span class="ftag">System architecture</span>
+          <span class="ftag">Government / public sector</span>
+          <span class="ftag">Secure communications</span>
+        </div>
+      </div>
+
+      <!-- Goobit -->
+      <div class="role">
+        <div class="role-header">
           <div class="role-title">Managing Partner &amp; Engineering Lead</div>
-          <div class="role-period">Oct 2017 – present</div>
+          <div class="role-period">Oct 2017 – 2025</div>
         </div>
         <div class="role-org">Goobit AB — Stockholm (Belgrade office)</div>
         <div class="role-highlights">
@@ -458,7 +654,7 @@
           <div class="role-title">Tech Lead — Civic IoT Platform</div>
           <div class="role-period">Aug 2021 – Sep 2022</div>
         </div>
-        <div class="role-org">RockIOT — Belgrade &nbsp;·&nbsp; <span style="color:var(--amber-dim)">Norway &amp; UNICEF funded</span></div>
+        <div class="role-org">RockIOT — Belgrade &nbsp;·&nbsp; <span style="color:var(--cv-highlight-dim)">Norway &amp; UNICEF funded</span></div>
         <div class="role-highlights">
           <div class="highlight-item">Delivered a <strong>multi-component civic tech platform</strong> measuring air quality across Serbian schools — hardware protocol, data ingestion pipeline, web admin portal</div>
           <div class="highlight-item"><strong>End-to-end technical ownership</strong> in an internationally funded project: aligned with Norwegian development cooperation standards and UNICEF reporting requirements</div>
@@ -527,10 +723,18 @@
 
     <div class="footer-strip">
       <span>Zoran Koković &nbsp;·&nbsp; Belgrade, Serbia &nbsp;·&nbsp; April 2026</span>
-      <span class="footer-amber">radnaakcija.rs &nbsp;·&nbsp; uwp.rs</span>
+      <span class="footer-accent">radnaakcija.rs &nbsp;·&nbsp; uwp.rs</span>
     </div>
 
   </main>
 </div>
+</div>
+
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  });
+</script>
 </body>
 </html>
