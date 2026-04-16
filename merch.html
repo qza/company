@@ -27,11 +27,16 @@
 html { scroll-behavior: smooth; }
 body { background: var(--bg); color: var(--white); font-family: var(--sans); font-size: 16px; line-height: 1.6; }
 
+.page-wrap { max-width: 960px; margin: 0 auto; padding: 0 48px; }
+
 nav {
   position: sticky; top: 0; z-index: 50;
-  display: flex; justify-content: space-between; align-items: center;
-  padding: 20px 48px; background: var(--bg);
+  background: var(--bg);
   border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  max-width: 960px; margin: 0 auto; padding: 20px 48px;
+  display: flex; justify-content: space-between; align-items: center;
 }
 .nav-logo { font-family: var(--mono); font-size: 13px; letter-spacing: 2px; color: var(--white); text-decoration: none; }
 .nav-logo span { color: var(--amber); }
@@ -39,14 +44,14 @@ nav {
 .nav-links a { font-family: var(--mono); font-size: 11px; letter-spacing: 1px; color: var(--muted); text-decoration: none; transition: color 0.2s; }
 .nav-links a:hover { color: var(--white); }
 
-.hero { max-width: 900px; margin: 0 auto; padding: 72px 48px 48px; text-align: center; }
+.hero { padding: 72px 0 48px; text-align: center; }
 .hero-eyebrow { font-family: var(--mono); font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--amber); margin-bottom: 20px; }
 .hero-title { font-size: clamp(36px, 6vw, 64px); font-weight: 800; line-height: 1; letter-spacing: -2px; margin-bottom: 20px; }
 .hero-title em { font-style: normal; color: var(--amber); }
 .hero-sub { font-size: 16px; color: var(--muted); font-weight: 400; max-width: 520px; margin: 0 auto 36px; line-height: 1.7; }
 
 .donate-strip {
-  max-width: 900px; margin: 0 auto 60px; padding: 0 48px;
+  margin-bottom: 60px;
   display: flex; gap: 1px; background: var(--border);
   border: 1px solid var(--border);
 }
@@ -55,7 +60,7 @@ nav {
 .donate-label { font-size: 12px; color: var(--muted); margin-top: 4px; font-family: var(--mono); letter-spacing: 0.5px; }
 
 .section-label {
-  max-width: 900px; margin: 0 auto; padding: 0 48px 20px;
+  padding: 0 0 20px;
   font-family: var(--mono); font-size: 10px; letter-spacing: 3px;
   text-transform: uppercase; color: var(--dim);
   display: flex; align-items: center; gap: 16px;
@@ -63,12 +68,19 @@ nav {
 .section-label::after { content: ''; flex: 1; height: 0.5px; background: var(--border); }
 
 .grid {
-  max-width: 900px; margin: 0 auto; padding: 0 48px 60px;
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
-  background: var(--border); border: 1px solid var(--border);
+  margin-bottom: 60px;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
 }
 
-.tshirt-card { background: var(--bg2); display: flex; flex-direction: column; }
+.tshirt-card {
+  background: var(--bg2); display: flex; flex-direction: column;
+  border: 1px solid var(--border);
+  transition: border-color 0.2s, transform 0.2s;
+}
+.tshirt-card:hover {
+  border-color: var(--amber);
+  transform: translateY(-3px);
+}
 .tshirt-canvas { aspect-ratio: 3/4; display: flex; align-items: center; justify-content: center; padding: 24px; border-bottom: 1px solid var(--border); }
 .tshirt-canvas svg { width: 100%; height: 100%; }
 .tshirt-info { padding: 16px 20px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
@@ -87,34 +99,38 @@ nav {
 .buy-btn:hover { background: var(--amber); color: var(--bg); border-color: var(--amber); }
 .buy-btn.featured { border-color: var(--amber2); color: var(--amber); }
 
-.how { max-width: 900px; margin: 0 auto; padding: 0 48px 80px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); }
-.how-card { background: var(--bg3); padding: 28px 24px; }
+.how { padding: 0 0 80px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+.how-card { background: var(--bg3); padding: 28px 24px; border: 1px solid var(--border); }
 .how-n { font-family: var(--mono); font-size: 10px; color: var(--amber2); letter-spacing: 1px; margin-bottom: 10px; }
 .how-title { font-size: 14px; font-weight: 700; margin-bottom: 8px; }
 .how-body { font-size: 12px; color: var(--muted); line-height: 1.6; font-weight: 400; }
 
-.footer { border-top: 1px solid var(--border); padding: 28px 48px; display: flex; justify-content: space-between; align-items: center; }
+.footer { border-top: 1px solid var(--border); padding: 28px 0; display: flex; justify-content: space-between; align-items: center; }
 .footer span { font-family: var(--mono); font-size: 10px; color: var(--dim); letter-spacing: 0.5px; }
 
 @media (max-width: 700px) {
-  nav { padding: 16px 20px; }
+  .page-wrap { padding: 0 20px; }
+  .nav-inner { padding: 16px 20px; }
   .nav-links { display: none; }
-  .hero, .section-label, .footer { padding-left: 20px; padding-right: 20px; }
-  .donate-strip { flex-direction: column; margin-left: 20px; margin-right: 20px; }
-  .grid { grid-template-columns: 1fr 1fr; margin: 0 20px 40px; }
-  .how { grid-template-columns: 1fr; margin: 0 20px 60px; }
+  .grid { grid-template-columns: 1fr 1fr; }
+  .how { grid-template-columns: 1fr; }
+  .donate-strip { flex-direction: column; }
 }
 </style>
 </head>
 <body>
 
 <nav>
-  <a href="https://uwp.rs" class="nav-logo">UWP<span>.</span>RS</a>
-  <div class="nav-links">
-    <a href="https://radnaakcija.rs" target="_blank">radnaakcija ↗</a>
-    <a href="https://qza.github.io" target="_blank">zoran ↗</a>
+  <div class="nav-inner">
+    <a href="https://uwp.rs" class="nav-logo">UWP<span>.</span>RS</a>
+    <div class="nav-links">
+      <a href="https://uwp.rs/blog">blog</a>
+      <a href="https://radnaakcija.rs" target="_blank">radnaakcija ↗</a>
+    </div>
   </div>
 </nav>
+
+<div class="page-wrap">
 
 <div class="hero">
   <div class="hero-eyebrow">// merch · donate · repeat</div>
@@ -141,7 +157,7 @@ nav {
   </div>
 </div>
 
-<div class="section-label">Pick your design · 9 shirts</div>
+<div class="section-label">Pick your design · 7 shirts</div>
 
 <div class="grid">
 
@@ -149,19 +165,16 @@ nav {
   <div class="tshirt-card">
     <div class="tshirt-canvas" style="background:#0d1b2a">
       <svg viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="100" cy="118" r="76" fill="none" stroke="#162535" stroke-width="1.5"/>
-        <circle cx="100" cy="118" r="54" fill="none" stroke="#162535" stroke-width="1"/>
-        <circle cx="100" cy="118" r="32" fill="none" stroke="#1a2f45" stroke-width="1"/>
-        <circle cx="100" cy="118" r="14" fill="none" stroke="#1e3550" stroke-width="1"/>
-        <line x1="100" y1="36" x2="100" y2="200" stroke="#111e2d" stroke-width="0.5"/>
-        <line x1="18" y1="118" x2="182" y2="118" stroke="#111e2d" stroke-width="0.5"/>
-        <circle cx="100" cy="118" r="5" fill="#e8a020"/>
-        <circle cx="100" cy="118" r="2.5" fill="#f5c840"/>
-        <text x="100" y="89" text-anchor="middle" font-family="'Courier New',monospace" font-size="28" font-weight="700" fill="#f0ede8" letter-spacing="2">PING</text>
-        <text x="100" y="156" text-anchor="middle" font-family="'Courier New',monospace" font-size="28" font-weight="700" fill="#e8a020" letter-spacing="2">DONG</text>
-        <text x="100" y="103" text-anchor="middle" font-family="'Courier New',monospace" font-size="7" fill="#2e4a64" letter-spacing="1">64 bytes · ttl=64</text>
-        <text x="100" y="136" text-anchor="middle" font-family="'Courier New',monospace" font-size="7" fill="#7a5010" letter-spacing="1">time=0.1ms</text>
-        <text x="100" y="228" text-anchor="middle" font-family="'Courier New',monospace" font-size="7" fill="#1e3550" letter-spacing="2">UWP.RS</text>
+        <circle cx="100" cy="130" r="76" fill="none" stroke="#162535" stroke-width="1.5"/>
+        <circle cx="100" cy="130" r="54" fill="none" stroke="#162535" stroke-width="1"/>
+        <circle cx="100" cy="130" r="32" fill="none" stroke="#1a2f45" stroke-width="1"/>
+        <circle cx="100" cy="130" r="14" fill="none" stroke="#1e3550" stroke-width="1"/>
+        <line x1="100" y1="48" x2="100" y2="212" stroke="#111e2d" stroke-width="0.5"/>
+        <line x1="18" y1="130" x2="182" y2="130" stroke="#111e2d" stroke-width="0.5"/>
+        <circle cx="100" cy="130" r="5" fill="#e8a020"/>
+        <circle cx="100" cy="130" r="2.5" fill="#f5c840"/>
+        <text x="100" y="98" text-anchor="middle" font-family="'Courier New',monospace" font-size="28" font-weight="700" fill="#f0ede8" letter-spacing="2">PING</text>
+        <text x="100" y="172" text-anchor="middle" font-family="'Courier New',monospace" font-size="28" font-weight="700" fill="#e8a020" letter-spacing="2">DONG</text>
       </svg>
     </div>
     <div class="tshirt-info">
@@ -177,14 +190,9 @@ nav {
   <div class="tshirt-card">
     <div class="tshirt-canvas" style="background:#f5f2ed">
       <svg viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg">
-        <text x="14" y="46" font-family="'Courier New',monospace" font-size="8" fill="#c0bbb4" letter-spacing="1">// question.log</text>
-        <text x="14" y="84" font-family="'Courier New',monospace" font-size="25" font-weight="700" fill="#0e0e0e" letter-spacing="-1">WHERE</text>
-        <text x="14" y="114" font-family="'Courier New',monospace" font-size="25" font-weight="700" fill="#0e0e0e" letter-spacing="-1">IS YOUR</text>
-        <text x="14" y="150" font-family="'Courier New',monospace" font-size="30" font-weight="700" fill="#c8440a" letter-spacing="-1">DESK?</text>
-        <line x1="14" y1="164" x2="186" y2="164" stroke="#d9d4cc" stroke-width="1"/>
-        <text x="14" y="180" font-family="'Courier New',monospace" font-size="7" fill="#b0aca5" letter-spacing="0.5">radnaakcija.rs</text>
-        <text x="186" y="180" text-anchor="end" font-family="'Courier New',monospace" font-size="7" fill="#b0aca5">2026</text>
-        <text x="100" y="232" text-anchor="middle" font-family="'Courier New',monospace" font-size="7" fill="#d0ccc5" letter-spacing="2">BELGRADE</text>
+        <text x="14" y="100" font-family="'Courier New',monospace" font-size="25" font-weight="700" fill="#0e0e0e" letter-spacing="-1">WHERE</text>
+        <text x="14" y="132" font-family="'Courier New',monospace" font-size="25" font-weight="700" fill="#0e0e0e" letter-spacing="-1">IS YOUR</text>
+        <text x="14" y="170" font-family="'Courier New',monospace" font-size="30" font-weight="700" fill="#c8440a" letter-spacing="-1">DESK?</text>
       </svg>
     </div>
     <div class="tshirt-info">
@@ -251,23 +259,17 @@ nav {
   <div class="tshirt-card">
     <div class="tshirt-canvas" style="background:#0d1b2a">
       <svg viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="100" cy="104" r="36" fill="#1a2f45"/>
-        <circle cx="88" cy="98" r="4" fill="#8a9bb0"/>
-        <circle cx="112" cy="98" r="4" fill="#8a9bb0"/>
-        <path d="M88 116 Q100 126 112 116" fill="none" stroke="#8a9bb0" stroke-width="2.5" stroke-linecap="round"/>
-        <text x="148" y="82" font-family="Arial,sans-serif" font-size="44" font-weight="700" fill="#1877f2">&#10003;</text>
-        <text x="100" y="170" text-anchor="middle" font-family="Georgia,serif" font-size="22" font-weight="700" fill="#f0ede8" letter-spacing="2">Mr</text>
-        <text x="132" y="170" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#1877f2">&#10003;</text>
-        <text x="100" y="196" text-anchor="middle" font-family="'Courier New',monospace" font-size="8" fill="#2e4a64" letter-spacing="1">verified. obviously.</text>
-        <text x="100" y="234" text-anchor="middle" font-family="'Courier New',monospace" font-size="8" fill="#1e3550" letter-spacing="1">uwp.rs</text>
+        <text x="100" y="148" text-anchor="middle" font-family="Georgia,serif" font-size="64" font-weight="700" fill="#f0ede8" letter-spacing="-2">Mr</text>
+        <text x="148" y="148" font-family="Arial,sans-serif" font-size="64" font-weight="700" fill="#1877f2">&#10003;</text>
+        <text x="100" y="192" text-anchor="middle" font-family="'Courier New',monospace" font-size="9" fill="#2e4a64" letter-spacing="2">// verified. obviously.</text>
       </svg>
     </div>
     <div class="tshirt-info">
       <div class="tshirt-name">Mr &#10003;</div>
-      <div class="tshirt-meta">dark tee · left chest near heart</div>
+      <div class="tshirt-meta">dark tee · chest print</div>
       <div class="tshirt-price">&#8364;28 <span style="font-size:11px;color:var(--dim)">+ shipping</span></div>
       <div class="tshirt-donate">&#8594; &#8364;14 donated to radnaakcija.rs</div>
-      <button class="buy-btn" onclick="alert('Coming soon!')">Buy this shirt &#8599;</button>
+      <button class="buy-btn featured" onclick="alert('Coming soon!')">Buy this shirt &#8599;</button>
     </div>
   </div>
 
@@ -275,14 +277,10 @@ nav {
   <div class="tshirt-card">
     <div class="tshirt-canvas" style="background:#f5f2ed">
       <svg viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg">
-        <text x="14" y="62" font-family="'Courier New',monospace" font-size="9" fill="#b0aca5" letter-spacing="0.5">$ diff me you</text>
-        <line x1="14" y1="72" x2="186" y2="72" stroke="#d9d4cc" stroke-width="0.5"/>
-        <text x="14" y="96" font-family="'Courier New',monospace" font-size="13" fill="#c8440a">- thinks too much</text>
-        <text x="14" y="118" font-family="'Courier New',monospace" font-size="13" fill="#c8440a">- drinks too much</text>
-        <text x="14" y="144" font-family="'Courier New',monospace" font-size="13" fill="#2a7a2a">+ laughs enough</text>
-        <text x="14" y="166" font-family="'Courier New',monospace" font-size="13" fill="#2a7a2a">+ here, somehow</text>
-        <line x1="14" y1="180" x2="186" y2="180" stroke="#d9d4cc" stroke-width="0.5"/>
-        <text x="100" y="234" text-anchor="middle" font-family="'Courier New',monospace" font-size="8" fill="#d9d4cc" letter-spacing="1">uwp.rs</text>
+        <text x="14" y="100" font-family="'Courier New',monospace" font-size="14" fill="#c8440a">- thinks too much</text>
+        <text x="14" y="124" font-family="'Courier New',monospace" font-size="14" fill="#c8440a">- drinks too much</text>
+        <text x="14" y="156" font-family="'Courier New',monospace" font-size="14" fill="#2a7a2a">+ laughs enough</text>
+        <text x="14" y="180" font-family="'Courier New',monospace" font-size="14" fill="#2a7a2a">+ here, somehow</text>
       </svg>
     </div>
     <div class="tshirt-info">
@@ -344,25 +342,6 @@ nav {
     </div>
   </div>
 
-  <!-- 9. kill -9 monday -->
-  <div class="tshirt-card">
-    <div class="tshirt-canvas" style="background:#0e0e0e">
-      <svg viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg">
-        <text x="100" y="72" text-anchor="middle" font-family="'Courier New',monospace" font-size="9" fill="#2a2a2a" letter-spacing="1">$ sudo</text>
-        <text x="100" y="112" text-anchor="middle" font-family="'Courier New',monospace" font-size="24" font-weight="700" fill="#f0ede8">kill -9</text>
-        <text x="100" y="158" text-anchor="middle" font-family="'Courier New',monospace" font-size="30" font-weight="700" fill="#e24b4a">monday</text>
-        <text x="100" y="186" text-anchor="middle" font-family="'Courier New',monospace" font-size="8" fill="#2a2a2a" letter-spacing="0.5">Terminated · pid 1</text>
-        <text x="100" y="234" text-anchor="middle" font-family="'Courier New',monospace" font-size="8" fill="#1a1a1a" letter-spacing="1">uwp.rs</text>
-      </svg>
-    </div>
-    <div class="tshirt-info">
-      <div class="tshirt-name">kill -9 monday</div>
-      <div class="tshirt-meta">dark tee · chest print · universal</div>
-      <div class="tshirt-price">€28 <span style="font-size:11px;color:var(--dim)">+ shipping</span></div>
-      <div class="tshirt-donate">→ €14 donated to radnaakcija.rs</div>
-      <button class="buy-btn" onclick="alert('Coming soon — Printful store launching shortly!')">Buy this shirt ↗</button>
-    </div>
-  </div>
 
 </div>
 
@@ -385,10 +364,12 @@ nav {
   </div>
 </div>
 
-<footer>
+<footer class="footer">
   <span>uwp.rs · United We Program d.o.o. · Belgrade</span>
   <span><a href="https://radnaakcija.rs" style="color:var(--amber);text-decoration:none">radnaakcija.rs ↗</a></span>
 </footer>
+
+</div><!-- /.page-wrap -->
 
 </body>
 </html>
