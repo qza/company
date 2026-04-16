@@ -1,0 +1,11 @@
+name = "zeebrojungle-fulfillment"
+main = "worker.js"
+compatibility_date = "2024-01-01"
+
+# Secrets are NOT stored here — set them with:
+#   npx wrangler secret put KOFI_VERIFICATION_TOKEN
+#   npx wrangler secret put PRINTIFY_API_TOKEN
+#   npx wrangler secret put PRINTIFY_SHOP_ID
+#
+# After deploy your webhook URL will be:
+#   https://zeebrojungle-fulfillment.<your-subdomain>.workers.dev
