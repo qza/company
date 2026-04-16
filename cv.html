@@ -273,7 +273,7 @@ td.main {
     color: var(--dark-ink);
   }
   .cv-nav-name span { color: var(--amber); font-style: italic; }
-  .cv-nav-links { display: flex; gap: 24px; }
+  .cv-nav-links { display: flex; gap: 24px; align-items: center; }
   .cv-nav-links a {
     font-family: var(--font-sans);
     font-size: 11px;
@@ -346,8 +346,100 @@ td.main {
   .role-period { float: none; display: block; margin-bottom: 2px; }
 }
 
+/* ── LIGHT THEME ── */
+body.light {
+  background: var(--light-bg);
+  color: var(--light-ink);
+}
+body.light td.sidebar {
+  background: #e8e4de;
+  border-right-color: var(--light-border);
+}
+body.light td.main {
+  background: var(--light-bg);
+}
+body.light .name-given { color: var(--light-ink); }
+body.light .name-family { color: var(--red); }
+body.light .name-title { color: var(--light-mid); }
+body.light .name-block { border-bottom-color: var(--light-border); }
+body.light .s-label { color: var(--red); }
+body.light .s-item { color: var(--light-mid); }
+body.light .s-item a { color: var(--light-mid); }
+body.light .s-item strong { color: var(--light-ink); }
+body.light .sg-name { color: var(--light-ink); }
+body.light .tag { border-color: var(--light-dim); color: var(--light-mid); }
+body.light .tag.hi { border-color: var(--red); color: var(--red); }
+body.light .edu-deg { color: var(--light-ink); }
+body.light .edu-sch { color: var(--light-mid); }
+body.light .edu-yr  { color: var(--light-dim); }
+body.light .summary p { color: var(--light-ink); }
+body.light .summary em { color: var(--red); }
+body.light .sec-head { color: var(--red); border-bottom-color: var(--light-border); }
+body.light .role { border-left-color: var(--light-border); }
+body.light .role.cur { border-left-color: var(--red); }
+body.light .role-title { color: var(--light-ink); }
+body.light .role-period { color: var(--light-dim); }
+body.light .role-org { color: var(--red); }
+body.light .bullets li { color: var(--light-mid); }
+body.light .bullets li::before { color: var(--light-dim); }
+body.light .bullets li strong { color: var(--light-ink); }
+body.light .ftag { border-color: var(--light-dim); color: var(--light-dim); }
+body.light .focus-table { border-color: var(--light-border); }
+body.light .focus-table td { border-color: var(--light-border); background: #ede9e3; }
+body.light .fc-title { color: var(--light-ink); }
+body.light .fc-body  { color: var(--light-mid); }
+body.light .footer-bar { border-top-color: var(--light-border); color: var(--light-dim); }
+body.light .summary p[style*="border-left"] {
+  border-left-color: var(--light-border) !important;
+  color: var(--light-mid) !important;
+}
+
+@media screen {
+  body.light {
+    background: #eae6e0;
+  }
+  body.light .cv-nav {
+    background: #eae6e0;
+    border-bottom-color: var(--light-border);
+  }
+  body.light .cv-nav-name { color: var(--light-ink); }
+  body.light .cv-nav-name span { color: var(--red); }
+  body.light .cv-nav-links a { color: var(--light-mid); }
+  body.light .cv-nav-links a:hover { color: var(--red); }
+  body.light table.layout { box-shadow: 0 4px 40px rgba(0,0,0,0.15); }
+
+  /* theme + print button shared styles */
+  .cv-nav-btn {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--dark-dim);
+    background: none;
+    border: 0.5px solid var(--dark-border);
+    padding: 5px 10px;
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .cv-nav-btn:hover { color: var(--amber); border-color: var(--amber); }
+  body.light .cv-nav-btn { color: var(--light-mid); border-color: var(--light-border); }
+  body.light .cv-nav-btn:hover { color: var(--red); border-color: var(--red); }
+}
+
+/* ── PRINT: always render dark, avoid bad breaks ── */
 @media print {
   .cv-nav { display: none; }
+
+  html, body { width: 210mm; background: var(--dark-bg) !important; }
+  td.sidebar { background: var(--dark-bg-mid) !important; }
+  td.main    { background: var(--dark-bg) !important; }
+
+  /* prevent roles and focus cards splitting across pages */
+  .role { page-break-inside: avoid; break-inside: avoid; }
+  .focus-table { page-break-inside: avoid; break-inside: avoid; }
+  .focus-table tr { page-break-inside: avoid; break-inside: avoid; }
+  .sec-head { page-break-after: avoid; break-after: avoid; }
+  .summary { page-break-inside: avoid; break-inside: avoid; }
 }
 </style>
 </head>
@@ -358,6 +450,8 @@ td.main {
   <div class="cv-nav-links">
     <a href="https://uwp.rs">UWP ↗</a>
     <a href="https://uwp.rs/blog">Blog ↗</a>
+    <button class="cv-nav-btn" id="theme-btn" onclick="document.body.classList.toggle('light'); this.textContent = document.body.classList.contains('light') ? '◐ dark' : '◑ light'">◑ light</button>
+    <button class="cv-nav-btn" onclick="window.print()">⎙ print / pdf</button>
   </div>
 </nav>
 
