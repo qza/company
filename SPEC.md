@@ -40,7 +40,6 @@ All shirts: €28 + shipping. €14 donated per shirt to whoever is actually doi
 | github_pages_blog.html | blog index |
 | github_pages_cv.html | CV page |
 | uwp_site_index.html | site homepage |
-| cv.html | cv (alternate) |
 | shared.css | shared design tokens |
 | blog_post_agent.py | AI blog post generator agent |
 | fulfillment/worker.js | Cloudflare Worker — webhook handler |
